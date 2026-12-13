@@ -23,10 +23,11 @@ Sources read in full: copy bank, builder brief, architecture/audit, five-year me
 | **Production is served by Cloudflare** (`server: cloudflare`; Cloudflare-managed `robots.txt`; `/thank-you` returns a 308 to `/thank-you/`). The repo has no deploy config. An unmerged branch `cloudflare/workers-autoconfig` (7 May 2026, bot-authored) adds a Workers config with the Astro Cloudflare adapter. | Target platform is Cloudflare. Whether production builds from `main` via Pages or Workers Builds cannot be read from the repo or GitHub (webhooks and deployments are not visible here). It is verified in the Cloudflare dashboard (M1.3). |
 | **Trailing-slash URLs are canonical** (the live site redirects `/thank-you` to `/thank-you/`). The current nav uses slashless links. | Set `trailingSlash: 'always'`, use slashed internal links, and test the aliases. |
 | **A live `/thank-you/` route exists** and is not in the pack's migration register. The current sitemap also omits most pages. | Extend the migration inventory (§7). Old `/thank-you/` gets a one-to-one redirect to `/start-a-project/`. |
-| **Contact addresses differ:** the site and privacy policy use `hello@achv.today`; the pack uses `projects@achv.today`. Which inbox the current Web3Forms key delivers to is not visible. | Two inbox facts to confirm in M1 (§ decisions). |
+| **Contact addresses differ:** the site and privacy policy use `hello@achv.today`; the pack uses `projects@achv.today`. Confirmed by ACHV: `projects@achv.today` routes to Gianluca's inbox, and the current Web3Forms key also delivers there. | Project enquiries use `projects@achv.today`. The privacy-contact address is a policy choice (§9). |
 | **Project slugs differ** between the JSON record IDs and the sitemap candidate URLs for five projects (for example `national-lotteries` vs `national-lotteries-studio`). | Records get a stable `id` plus an explicit `slug`. The sitemap slug governs URLs. |
 | **Two separate project inventories.** 17 legacy entries; 12 structured candidates; 7 overlap (Trident Park, Kordin, Palazzo Ferreria, Farsons, INDIS, Maritime House, MIA); 10 are legacy-only; 5 are candidate-only. Legacy label "Broadercasting Hub" is misspelt. | Handled as separate inventories (§6). |
-| **Tracking audit (code only).** GTM and a standalone GA4 `gtag` config both load on every page regardless of consent. Consent Mode defaults to denied. Only the Meta Pixel is gated on marketing consent. The GTM container contents are not visible from the repo. | Audit and test before carrying forward (§9). |
+| **Tracking audit (code and live HTML).** The live site loads GTM `GTM-MKDTXDS6`, GA4 `G-B696Z5E799` through a separate `gtag` config, and the Meta Pixel script. GTM and GA4 load on every page regardless of consent; only the Pixel is consent-gated. ACHV reports its existing container as `GTM-N85JPDJ3` and a paid Stape server-side GTM host; **neither appears on the live site**. | Establish which container is authoritative before auditing (§9). |
+| **Project evidence is much thinner than the pack assumes** (ACHV's own register, §6). ACHV Ltd. was incorporated on 7 Sep 2022; Trident Park, Farsons Old Brew House and Mercury Tower pre-date it and **must not be attributed to ACHV Ltd.** No project has written image-rights or client-logo clearance. Most of the 17 legacy cards rest on a self-declared brochure. The pack's Home page, Projects page and several service pages feature Trident Park and Farsons. | The pack's reference content is overridden by an approved reference register (§4, §6). The launch Projects page is text-led. No client photography or logos at launch. |
 | The JSON form defines the conditional rules, query prefill and error copy. The package selector, `market` and `enquiry` params exist in the data but not in the current form. | Implemented exactly (§5). |
 
 ### Requirements matrix
@@ -45,22 +46,25 @@ Sources read in full: copy bank, builder brief, architecture/audit, five-year me
 
 ## 2. Decisions
 
-**Resolved by default (proceeding unless you object):**
-- Hosting target is Cloudflare, with a Workers/Pages deploy verified in M1.
-- Fonts: self-hosted Poppins (SIL OFL) through `@fontsource/poppins`; no third-party font CDN.
-- Launch case studies: the strongest supported references first; others are held individually (§6).
-- Existing GTM/GA4 are kept only if the audit shows a defined business purpose. The Meta Pixel follows the same test (§9).
+**Resolved by ACHV (13 Dec 2026), now built into the plan:**
+- **Inbox:** `projects@achv.today` is live and routes to Gianluca's inbox; the current Web3Forms key also delivers there.
+- **Email provider:** Brevo, already in ACHV's stack. Its free plan (reported as 300 emails/day, $0) covers enquiry volumes. Paid tiers are not needed unless volume grows. Figures are as supplied by ACHV and are checked against Brevo's current plan page in M1.
+- **Consent Mode:** *basic*. No Google tag loads before explicit consent. **Meta Pixel is removed** from the launch build; it returns only for an active paid Meta campaign, behind marketing consent.
+- **Enquiry roles:** Wendy Cox (COO) triages and assigns; Gianluca qualifies and proposes; Holly Russell keeps records and evidence (Wendy's role is pending Gianluca's formal sign-off).
+- **Company facts for the privacy policy:** ACHV Ltd., C 103160 (incorporated 7 Sep 2022), registered office 83, Triq Kola Xara, Rabat RBT 9046, VAT MT 29494425, data-controller contact Gianluca Vella Valletta.
+- **Project publication rule:** anything unconfirmed at launch stays unpublished (§6).
+- **Defaults:** self-hosted Poppins (`@fontsource/poppins`); Cloudflare hosting.
 
-**Genuinely unresolved (each blocks a named step):**
+**Still needed (each blocks a named step):**
 
-| # | Question | Why it is needed | Needed by |
+| # | What is needed | Why | Needed by |
 | --- | --- | --- | --- |
-| Q1 | Does the mailbox `projects@achv.today` exist, who reads it, and may a test enquiry be sent to it? Which inbox does the current Web3Forms key deliver to? | Delivery proof cannot be completed without a monitored inbox and your authorisation for a test message. | M1 |
-| Q2 | Approve an outbound email provider for the enquiry endpoint, with its cost (§3). | Chosen route needs an account and DNS records for `achv.today`. | M1 |
-| Q3 | Named first-responder and back-up for new enquiries; who qualifies and who proposes (§5.3). | The pipeline needs one owner per stage. Proposed: Wendy assigns and coordinates, Gianluca qualifies and proposes, Holly keeps the records. | M4 |
-| Q4 | Consent Mode approach: *basic* (no Google tags load before consent) or *advanced* (cookieless pings before consent). Is the Meta Pixel in use for live campaigns? | The cookie policy and banner must describe what really happens. Recommended default: basic mode, Pixel off unless a campaign needs it. | M4 |
-| Q5 | Retention period for enquiry records, and the registered company details for the privacy policy. | Policy text must state actual retention and controller details. | M4 |
-| Q6 | Per project: approved role wording, status, permission and image rights. | These are facts only ACHV holds. Items missing at launch stay unpublished individually. | Before each case goes live |
+| Q1 | **Go-ahead to send one clearly labelled `[TEST]` enquiry** to `projects@achv.today` | Delivery proof (M2) requires a real message to a real inbox. | M2 |
+| Q2 | **Cloudflare DNS access to add Brevo SPF, DKIM and DMARC records for `achv.today`**, and Gianluca to place the Brevo API key and webhook token as Worker secrets (never in chat or in the repo) | Sending from `achv.today` is not verified yet. I won't handle the key itself. | M1 spike |
+| Q3 | **Cover for Wendy** (who triages when she is away), and the tracker location. A shared Google Sheet in Drive is proposed; I can create it. | The pipeline needs one owner per stage and a back-up. | M4 |
+| Q4 | **Share the correct GTM container with the developer's Google account**, and confirm which of `GTM-MKDTXDS6` (live) and `GTM-N85JPDJ3` (reported) is authoritative, and whether Stape server-side tagging is meant to be used | The audit cannot be completed without the tag list, and the policy must name any server-side processor. | M4 |
+| Q5 | **Confirm enquiry-record retention.** Proposed: 12–24 months from last contact for enquiries that do not proceed; longer for client and contract records. The 6–10 year statutory periods quoted to me are unverified and need confirming against Maltese requirements. Also the privacy-contact address (`hello@` or another) and whether the form keeps a consent checkbox or uses a privacy notice only. | The policy must state actual retention and contact details. | M4 |
+| Q6 | **Which reference wording may name a client.** Default: no client names, logos or site photography at launch; anonymised, role-accurate reference summaries only (§6). Naming a contracting authority from a public award notice is allowed only if you confirm it. Also: whether to describe the founder's pre-2022 experience in the leadership bio, worded as personal track record. | Naming and attribution are business decisions, and the images have no written clearance. | M3 |
 
 Routine choices (component structure, naming, minor UI) are resolved from the pack and the repo without asking.
 
@@ -73,11 +77,11 @@ Routine choices (component structure, naming, minor UI) are resolved from the pa
 **Chosen route (subject to the M1 spike):** a same-origin enquiry endpoint on Cloudflare.
 1. The browser posts JSON to `/api/enquiry` (the only on-demand route; every page stays static).
 2. The Worker validates with a schema generated from the JSON form definition (enums, required and conditional rules, lengths, URL format), verifies a Turnstile token server-side, applies rate limiting and a honeypot, and normalises context fields.
-3. It writes the record to Cloudflare storage (KV or a database) with a reference ID, then sends the notification through an email API to the project inbox. **Backend acceptance = validated and stored (HTTP 200 with a reference).** Only then does the browser go to the thank-you route.
-4. Delivery is recorded separately. The provider's response and its delivery events are logged against the reference, and the milestone test confirms receipt in the real inbox. The public page says "received" and promises no response time.
+3. It writes the record to Cloudflare storage (KV or a database) with a reference ID, then sends the notification through the Brevo transactional email API to `projects@achv.today` (sender on `achv.today`, reply-to set to the enquirer). **Backend acceptance = validated and stored (HTTP 200 with a reference).** Only then does the browser go to the thank-you route.
+4. Delivery is recorded separately. Brevo's API response and its delivery webhook events (verified by the webhook token) are logged against the reference, and the milestone test confirms receipt in the real inbox. The Brevo free plan keeps transactional logs. The public page says "received" and promises no response time.
 5. If storing or sending fails, the form shows the supplied error message with the email fallback and keeps all input. Secrets (email-provider key, Turnstile secret) live only in Worker secrets, never in the repo or client code.
 
-**Scope and cost consequences.** (a) The site becomes Astro hybrid with the Cloudflare adapter (already attempted on the unmerged branch); static pages are unchanged. (b) An email-sending provider is needed. Several have free tiers sufficient for enquiry volumes, but the choice needs your approval (Q2) and DNS records (SPF/DKIM) on `achv.today`. (c) Cloudflare Workers/KV/Turnstile free tiers should cover this traffic; I will confirm against the account's current plan in M1. If a paid component proves necessary I will state the monthly figure before committing.
+**Scope and cost consequences.** (a) The site becomes Astro hybrid with the Cloudflare adapter (already attempted on the unmerged branch); static pages are unchanged. (b) Brevo is already in ACHV's stack; on its reported free plan the cost is $0 at enquiry volumes. Sending from `achv.today` needs SPF, DKIM and DMARC records added in Cloudflare DNS, which are currently unverified (Q2). (c) Cloudflare Workers, KV and Turnstile free tiers should cover this traffic; I will confirm against the account's plan in M1. If a paid component proves necessary I will state the monthly figure before committing. The old Web3Forms key is retired when the new endpoint is live, so there are never two parallel enquiry routes.
 
 **Fallback if the spike fails or the cost is unacceptable:** browser-side Web3Forms submission (JSON via `fetch`, no `redirect` field, Turnstile token), plus Web3Forms Pro for domain restriction. Server-side validation is then limited to the provider's own checks, which I will document as a reduced-assurance setup. I would not ship this silently.
 
@@ -98,7 +102,7 @@ Routine choices (component structure, naming, minor UI) are resolved from the pa
 | `primary_cta` / `secondary_cta` | `cta` | buttons with context (`?service=slug`) | |
 | `seo{title,meta_description}` | `seo` | head tags | Canonical computed, never copied. |
 | `pages[]` (`id,url,seo,h1,lead,sections[{heading,body}],ctas`) | `pages` collection | page templates | Copy bank is the readable reference; a parity check compares JSON and copy-bank headings at build time. |
-| `projects[]` (`id,title,achv_role,scope_summary,service_ids,sector_tags,detail_url,image,period_status`) | `projects` collection with `slug` added | project cards, filters, optional case pages | `publication_state` and `publication_note` are **inputs to filtering only**; never rendered or serialised to the client. |
+| `projects[]` (`id,title,achv_role,scope_summary,service_ids,sector_tags,detail_url,image,period_status`) | `projects` collection with `slug` added | project cards, filters, optional case pages | `publication_state` and `publication_note` are **inputs to filtering only**; never rendered or serialised to the client. Each record must also match an approved entry in the reference register (§6) or it is not rendered. |
 | `pillars`, `engagements`, `contact`, `primary_navigation`, `primary_cta`, `project_filters` | `site` collection | home paths, six engagement routes, nav, footer, filters, empty state | |
 | `form{fields,prefill,conditional_rules,messages}` | typed form config shared by browser and Worker | enquiry form | Browser receives labels, options and rules only, with no destination configuration. |
 | `publication_status`, `rendering_rules`, `retained_policy_pages.instruction`, source/approval material | **excluded** | none | Stay in the private source pack. |
@@ -125,33 +129,44 @@ Each record keeps a reference ID, timestamp, normalised source-page path, servic
 
 | Stage | Owner (proposed in the ACHV brief) | Next-action rule |
 | --- | --- | --- |
-| Received | System (reference ID, auto-notification to the project inbox) | Assigned the same working day |
-| Assigned | Wendy | Owner and next action set on assignment |
+| Received | System (reference ID, auto-notification to `projects@achv.today`) | Assigned the same working day |
+| Assigned | Wendy Cox (COO) | Owner and next action set on assignment |
 | Qualified | Gianluca | Fit, scope, route (project / package / supply / partner / existing client), go or no-go |
 | Briefing / site review | Gianluca with the assigned lead | Information needed and date set |
-| Proposal | Gianluca; Holly keeps document versions | Issue date and follow-up date recorded |
+| Proposal | Gianluca; Holly Russell (Evidence & Records Controller) keeps document versions | Issue date and follow-up date recorded |
 | Outcome | Gianluca | Outcome and date recorded, repeat-client flag set |
 
-Tracked in one shared sheet or existing board (columns: reference, received, source page, service, package, enquiry type, owner, stage, next action, due date, proposal date, outcome, outcome date, repeat client). A weekly review covers open items with overdue next actions. No CRM purchase is a prerequisite. The unresolved ownership points are Q3 only (first responder, cover, tracker location).
+Tracked in one shared sheet or existing board (columns: reference, received, source page, service, package, enquiry type, owner, stage, next action, due date, proposal date, outcome, outcome date, repeat client). A weekly review covers open items with overdue next actions. No CRM purchase is a prerequisite. The only unresolved ownership points are cover for the first responder and the tracker location (Q3). The tracker does not exist yet and is created before launch.
 
 **Measures** (baselines first, no targets until a baseline exists): qualified enquiries by pillar, proportion reaching a proposal, proposal outcomes, repeat-client enquiries. These come from the tracker, not from web analytics.
 
 ## 6. Project evidence
 
-Two separate inventories, reviewed individually.
+ACHV's own credentials register governs what the site may say. Its main consequences:
 
-| | Legacy portfolio (17 entries) | Structured candidates (12 records) |
-| --- | --- | --- |
-| Purpose | Existing index cards at `/projects/` | Editorial reserve for role-specific case pages |
-| Default state | Card retained with a factual role edit | Not published |
-| Required per record | Role at the time, counterparty, scope, period/status, publication permission, approved images with role captions | Same, plus challenge, documented outputs, source/permission notes |
+1. **No history before 7 Sep 2022 is attributed to ACHV Ltd.** Trident Park, Farsons Old Brew House, Suncrest / The ODYCY and Mercury Tower are founder or personal track record only. They are removed from every page, card and service block (the pack's Home, Projects, service 01 and others name them). The same rule covers phrases like "years of experience" anywhere in site copy; copy is checked for company-age claims in M3.
+2. **No client logo or client-site photography is published at launch.** No project has written image-rights clearance.
+3. **Only verified records are summarised.** Records come from an approved **reference register** kept in the private pack, with fields: id, role wording, contract route, status, evidence source, naming permission, image permission, publication state. Roles are written as at the time, for example "main contractor (supply and installation)", and are never rewritten to fit current policy. This sits alongside the confirmed model: a past main-contractor appointment is a contract role, not a claim of employed trades.
 
-- Each project is described by its **actual appointment at the time**; old roles are never rewritten to fit current policy (for example Trident Park and Farsons are contractor-side project management).
-- Photographs of physical works are not inconsistent with the operating model when the caption states ACHV's role then. The unreviewed `public/images/projects/` set (about 45 images, 2 videos) stays out of the public build except for images attached to an approved record.
-- **Card approval and case-study approval are separate states.** A card needs role, scope, status and one rights-cleared image. A detail page also needs the full record, and no page is created from a card alone.
-- **Launch set:** review the selected launch assets first; start from the three references the pack uses on Home and Projects (Trident Park, Farsons Old Brew House, AFM generators), plus any legacy cards whose role, status and image are confirmed. Unresolved cases or images are held one by one. Approval of all existing media is not a prerequisite for the core site.
-- Slugs follow the sitemap; spelling and naming items (Kordin, Naxxar/Għargħur, MIA label) are resolved in the record before a permanent slug exists.
-- An image register (file, project, date, location, rights, caption, alt text, focal point) lives in the private pack, with the approved subset mirrored into the media collection.
+| Record (from ACHV's register) | Approved role wording | Status wording | Launch treatment |
+| --- | --- | --- | --- |
+| Armed Forces generators (SPD2/2024/028) | Main contractor (supply and installation) | Concluded March 2025; reference letter pending | Anonymised role summary; name only if Q6 allows; no images |
+| Malta Police diesel standby generators (SPD2/2025/033) | Main contractor (supply) | Awarded December 2025; acceptance letter pending | Same |
+| Ministry for Tourism framework (CT2238/2024) | Framework contractor (one of five; civil and infrastructural works) | Active framework | Same |
+| Villa Bighi Gardens; Notary to Government | Main contractor (civil and finishes); service provider (project management) | Awarded; completion certificates pending | Held (unpublished or strictly anonymised) |
+| Maritime House, Valletta (SPD6/2024/085) | Main contractor (civil and roofing) | **Ongoing; never "completed"**; CT3015/2025 excluded | Held |
+| Marfa / Mellieħa Ex-Radar Station (SPD8/2024/152) | Main contractor by approved assignment | Ongoing | Held |
+| Private/brochure projects (18 listed) | Self-declared, unverified | Dates and contracting party unverified | Held; at most generic anonymised sector cards |
+| Pre-Sep 2022 landmark projects | **Not ACHV Ltd.** | n/a | Never published under ACHV |
+
+**Consequences for the build.**
+- **Launch Projects page is text-led and honest:** a short set of role-specific reference summaries without photography, a clear explanation of how references are verified and added, and the "Talk to us about this scope" route. It is a smaller page than the pack describes, by design.
+- **The pack's reference content is overridden at the mapping layer.** Every project name found in `pages[]` and `service_pages[].experience` resolves through the reference register. A name that is unregistered, unapproved or pre-incorporation **fails the build**; the affected block falls back to the pack's own `illustrative_commission` treatment (already used by services 02 and 11), clearly labelled as illustrative, or to an anonymised summary.
+- **The 17 legacy cards and 12 candidates are two inventories** reviewed against the register separately; case-study pages are optional and appear only for a record with a complete, approved evidence set. Card approval and case approval are separate states.
+- **Imagery:** the existing `public/images/projects/` photographs and two videos are not carried into the new site. The design preview and launch use type-led layouts, diagrams (process, pillar and appointment structure), brand graphics and any ACHV-owned, non-identifying imagery that Gianluca confirms ACHV owns the rights to. A real-photography pass is added when written clearances arrive.
+- **Clearance requests:** I will draft a one-page written-clearance request (names, logos, photographs, role wording) for ACHV to send to clients, starting with the three record types above.
+- **The current live site already shows client-site photographs and brochure-based project claims**, including pre-incorporation projects. That is outside this rebuild's scope but is the same issue; flagging it so you can decide whether to act on the live site sooner.
+- Image register and clearances live in the private pack; only approved items are mirrored into the repo.
 
 ## 7. Routes, migration and release controls
 
@@ -177,17 +192,17 @@ Content collections organise content but do not provide an editing workflow. The
 
 ## 9. Tracking, consent and policies
 
-**Audit before carrying forward (M4).** Test each enabled vendor (GTM container, GA4, Meta Pixel) in five states: no choice, rejection, acceptance, withdrawal, return visit. For each, record cookies set, requests sent and whether those are pre-consent. Consent Mode does not automatically control non-Google tags or stop every pre-consent request. Google states that tags without built-in consent checks must be configured in Tag Manager. The currently loaded GA4 `gtag` and GTM are both present, which may double-count if the container also holds a GA4 tag, so I will check the container. Container access is needed for that check (see Q4).
+**Decided:** basic Consent Mode (no Google tag loads before consent); Meta Pixel removed at launch. **Audit before carrying forward (M4).** Observe the live site's actual network behaviour first (no account access needed), then test each enabled vendor (GTM container, GA4) in five states: no choice, rejection, acceptance, withdrawal, return visit. For each, record cookies set, requests sent and whether those are pre-consent. Consent Mode does not automatically control non-Google tags or stop every pre-consent request. Google states that tags without built-in consent checks must be configured in Tag Manager. The live site loads `GTM-MKDTXDS6` and a separate GA4 `gtag`; ACHV reports `GTM-N85JPDJ3` and a Stape server-side host, neither of which appears on the site. I will check for double-counting and settle which container is authoritative with the container access in Q4. Any server-side tagging processor must be named in the policy.
 
 **Keep only measurement with a business purpose.** Optional tracking can stay disabled while the rest of the site proceeds.
 
 **Events** (named in the builder brief): `service_view`, `project_view`, `project_enquiry_start`, `project_enquiry_submit_success` (fired after backend acceptance), `contact_click`. Parameters are limited to approved `service` and `package` slugs and a normalised source-page path. No query strings, messages, contact details or document links are ever sent.
 
-**Policies.** Prepare factual text updates matching what is actually used: enquiry fields (including company, country, stage, timing, budget, document link), the Cloudflare endpoint and email provider, Turnstile, stored context and campaign parameters, retention (Q5), the contact address, and the consent behaviour found in the audit. Policy changes ship with the build; only the specific open points (Q4, Q5, controller details) wait on ACHV, not the whole build.
+**Policies.** Prepare factual text updates matching what is actually used: enquiry fields (including company, country, stage, timing, budget, document link), the Cloudflare endpoint and email provider, Turnstile, stored context and campaign parameters, retention (Q5), the contact address, and the consent behaviour found in the audit. The controller details are ready (ACHV Ltd., C 103160, registered office in Rabat, VAT MT 29494425; the public operating address in Birkirkara is also shown). Policy changes ship with the build; only the specific open points (retention period, privacy-contact address, consent checkbox versus notice, server-side tagging processor) wait on ACHV (Q4, Q5), not the whole build.
 
 ## 10. Acceptance criteria
 
-**Content and public data.** Every page matches the confirmed model; no "own trades"; no direct-execution wording in the current offer; roles described at the time; direction page separates confirmed model, proposed priorities and development items without guaranteed offices, revenue, release dates or current capability; Malta Power, design.today, AEGIS and related initiatives are treated as the pack specifies; the output checks in §4 pass.
+**Content and public data.** Every page matches the confirmed model; no project appears that is unregistered, unapproved or pre-dates ACHV Ltd.'s incorporation (7 Sep 2022), and no client logo or client-site photograph is published without written clearance; no "own trades"; no direct-execution wording in the current offer; roles described at the time; direction page separates confirmed model, proposed priorities and development items without guaranteed offices, revenue, release dates or current capability; Malta Power, design.today, AEGIS and related initiatives are treated as the pack specifies; the output checks in §4 pass.
 
 **Routes.** All 23 core routes plus the 404 behave as intended; the nine retained URLs unchanged; trailing-slash and HTTP/HTTPS/www aliases tested; mapped redirects tested; canonicals, robots and sitemap correct.
 
@@ -211,25 +226,25 @@ Effort figures are working days of build effort, not elapsed time; ACHV review t
 ### M1 · Confirm the implementation basis
 - **Owner:** developer (Claude Code); inputs from Gianluca and Wendy. **Effort:** 3–4 days.
 - **Deliverables:** requirements matrix (this document §1); verified hosting facts (Cloudflare Pages vs Workers, account plan, Access availability); content-mapping and projection layer with schemas and tests; extended URL inventory; form-architecture spike (Worker validates a test payload, stores it, calls the email provider sandbox); `CODEX_BRIEF.md` updated; `.gitignore` and repo rules ensuring no internal material enters the public repo.
-- **Dependencies:** Q1, Q2; Cloudflare dashboard access (read) for hosting verification; Search Console access for the inventory.
+- **Dependencies:** Q2 (DNS records and Brevo secrets); Cloudflare dashboard access (read) for hosting verification; Search Console access for the inventory.
 - **Done when:** the build ingests the JSON through projections with the output checks passing on a sample; the spike returns acceptance for a valid payload and a field-level error for an invalid one; the hosting and deploy method is written down; the inventory lists the known URLs plus anything found in logs/Search Console.
 
 ### M2 · Prove the design and the enquiry journey
 - **Owner:** developer; design review by Gianluca/Wendy. **Effort:** 5–7 days.
-- **Deliverables:** Poppins, tokens, header/footer, buttons, cards, form components; **Home (desktop and mobile)**, one managed-delivery service page (Construction & Refurbishment), one specialist-supply page (Power Systems), a project-reference treatment with accurate role captions, and the enquiry form with contextual service selection, built from real supplied copy and approved or placeholder-free imagery; end-to-end enquiry test.
-- **Dependencies:** M1 projections and spike result; at least three approved images with rights and captions.
+- **Deliverables:** Poppins, tokens, header/footer, buttons, cards, form components; **Home (desktop and mobile)**, one managed-delivery service page (Construction & Refurbishment), one specialist-supply page (Power Systems), a project-reference treatment with accurate role captions, and the enquiry form with contextual service selection, built from real supplied copy, with type-led layouts and diagrams rather than client photography (none is cleared, §6); end-to-end enquiry test.
+- **Dependencies:** M1 projections and spike result; Q1 (go-ahead for the `[TEST]` enquiry).
 - **Done when:** the preview is deployed (access-controlled or labelled unindexed); typography, spacing, hierarchy, image treatment, navigation and CTAs are reviewable on a phone and a desktop; a valid test enquiry is accepted, stored and **received in the intended ACHV inbox** (backend acceptance and inbox delivery are recorded separately); the failure path shows the fallback and keeps input. Brand stays fixed; only design execution is reviewed.
 
 ### M3 · Build the complete core site
 - **Owner:** developer; content review Gianluca/Wendy. **Effort:** 8–11 days.
 - **Deliverables:** all 23 core routes and the 404; service template driving 11 pages; Services hub with anchors and six engagement routes; Projects index with keyboard-accessible service/sector filters and empty state; the selected launch proof; Our Direction; Process, EU27, About and Contact rewritten for the confirmed model; full prefill and conditional validation; sitemap and robots; redirects.
-- **Dependencies:** M2 sign-off on design direction; launch proof set (Q6); policy text points (Q4, Q5).
+- **Dependencies:** M2 sign-off on design direction; the reference register and Q6 naming decision; policy text points (Q5).
 - **Done when:** every route renders from approved fields only; navigation, hub anchors, `?service=` and `?package=` work on mobile and desktop; every managed-works page carries the appointment note; no case page exists without an approved record.
 
 ### M4 · Make it maintainable and measurable
 - **Owner:** developer; Wendy, Holly and Gianluca for workflow and process. **Effort:** 4–6 days.
 - **Deliverables:** editing workflow (CMS spike and fallback), branch protection and review rules, handover demonstration; enquiry tracker and pipeline in use; tracking audit across the five consent states; reduced, purpose-based tracking; event schema; policy updates.
-- **Dependencies:** Q3, Q4, Q5; GTM/GA4/Pixel access.
+- **Dependencies:** Q3, Q4, Q5; GTM/GA4 access (Q4).
 - **Done when:** an authorised team member completes the five handover tasks unaided; the tracker holds a test enquiry carrying service, package and source context; each enabled vendor behaves as documented in all five consent states; privacy and cookie pages match the implementation.
 
 ### M5 · Complete acceptance
