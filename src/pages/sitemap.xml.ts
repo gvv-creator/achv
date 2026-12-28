@@ -10,6 +10,7 @@ const urls = [
   ...navigation.map((item) => item.href),
   "/privacy-policy",
   "/cookie-policy",
+  "/terms-of-engagement",
 ];
 
 const uniqueUrls = [...new Set(urls)];
