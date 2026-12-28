@@ -22,10 +22,10 @@ const { showPhases = false } = Astro.props;
 
 <style>
   .division-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 5vw, 5rem); }
-  li { border-top: 1px solid var(--achv-draft-rule); padding-block: 1.2rem .5rem; display: flex; flex-direction: column; align-items: flex-start; }
+  li { border-top: 1px solid var(--achv-rule); padding-block: 1.2rem .5rem; display: flex; flex-direction: column; align-items: flex-start; }
   .division-index__number { color: var(--achv-accent-text); }
   h3 { font-size: clamp(1.6rem, 3.2vw, 3.15rem); font-weight: 750; line-height: 1.04; letter-spacing: -.055em; margin: .55rem 0 .6rem; text-wrap: pretty; }
-  .division-index__phase { color: var(--achv-blue); margin-block: .1rem .5rem; }
+  .division-index__phase { color: var(--achv-dark); margin-block: .1rem .5rem; }
   .division-index__description { max-width: 62ch; line-height: 1.6; margin-bottom: .85rem; }
   .achv-text-link { margin-top: auto; }
   @media (max-width: 43rem) { .division-index { grid-template-columns: 1fr; gap: 1.25rem; } }

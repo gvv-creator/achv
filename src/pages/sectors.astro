@@ -43,12 +43,12 @@ const projects = [
 </BaseLayout>
 
 <style>
-  .track-record { background: var(--achv-blueprint); padding-block: var(--achv-section-space); color: var(--achv-blue); }
+  .track-record { background: var(--achv-panel); padding-block: var(--achv-section-space); color: var(--achv-dark); }
   .track-record__header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 1.4rem; margin-bottom: 1.55rem; }
   .track-record__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
-  .track-record__grid a { display: block; border-bottom: 1px solid var(--achv-draft-rule); font-size: clamp(1.1rem, 2vw, 1.65rem); font-weight: 720; }
+  .track-record__grid a { display: block; border-bottom: 1px solid var(--achv-rule); font-size: clamp(1.1rem, 2vw, 1.65rem); font-weight: 720; }
   .track-record__grid a:hover span { text-decoration: underline; text-underline-offset: .23em; }
-  .track-record__grid img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; background: var(--achv-blue); }
+  .track-record__grid img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; background: var(--achv-dark); }
   .track-record__grid span { display: block; padding-block: .7rem; }
   @media (max-width: 42rem) {
     .track-record__grid { grid-template-columns: 1fr; gap: 1.5rem; }

@@ -135,7 +135,7 @@ const projectSchema = [
         text="Project examples across management, construction, finishes and constrained delivery environments."
       />
 
-      <div class="mt-8 border-y border-[var(--achv-draft-rule)] bg-[var(--achv-blueprint)] px-4 py-5 sm:px-5">
+      <div class="mt-8 border-y border-[var(--achv-rule)] bg-[var(--achv-panel)] px-4 py-5 sm:px-5">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div class="flex flex-wrap gap-2" aria-label="Filter projects by category">
             {
@@ -144,7 +144,7 @@ const projectSchema = [
                   type="button"
                   data-project-filter={filter}
                   aria-pressed={filter === "All" ? "true" : "false"}
-                  class="min-h-11 cursor-pointer border border-[var(--achv-draft-rule)] px-4 py-2 text-sm font-semibold text-[#161616] transition hover:border-[#161616] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--achv-accent-text)]"
+                  class="min-h-11 cursor-pointer border border-[var(--achv-rule)] px-4 py-2 text-sm font-semibold text-[#161616] transition hover:border-[#161616] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--achv-accent-text)]"
                 >
                   {filter}
                 </button>
@@ -158,12 +158,12 @@ const projectSchema = [
               type="search"
               data-project-search-input
               placeholder="Search projects"
-              class="min-h-11 w-full border border-[var(--achv-draft-rule)] bg-[#fffefa] px-4 py-2 text-sm font-medium text-[#161616] outline-none transition placeholder:text-black/55 focus:border-[var(--achv-accent-text)] focus:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--achv-accent-text)]"
+              class="min-h-11 w-full border border-[var(--achv-rule)] bg-[#fffefa] px-4 py-2 text-sm font-medium text-[#161616] outline-none transition placeholder:text-black/55 focus:border-[var(--achv-accent-text)] focus:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--achv-accent-text)]"
             />
           </label>
         </div>
 
-        <p data-project-results role="status" class="mt-4 text-sm text-black/55">
+        <p data-project-results role="status" class="mt-4 text-sm text-[var(--achv-muted)]">
           Showing all projects
         </p>
       </div>

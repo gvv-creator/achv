@@ -109,14 +109,14 @@ const interests = [
 
 <style>
   .contact { display: grid; grid-template-columns: minmax(0, 3fr) minmax(12rem, 1fr); align-items: start; gap: clamp(2rem, 7vw, 7rem); padding-block: var(--achv-section-space); }
-  form, .contact__details { min-width: 0; border-top: 2px solid var(--achv-blue); padding-top: 1.25rem; }
-  .contact__details { padding: clamp(1.15rem, 3vw, 2rem); background: var(--achv-blue); color: var(--achv-paper); overflow-wrap: anywhere; }
+  form, .contact__details { min-width: 0; border-top: 2px solid var(--achv-dark); padding-top: 1.25rem; }
+  .contact__details { padding: clamp(1.15rem, 3vw, 2rem); background: var(--achv-dark); color: var(--achv-paper); overflow-wrap: anywhere; }
   form h2, .faq h2 { font-size: clamp(2.35rem, 4vw, 4rem); text-wrap: initial; }
   .contact__fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.3rem; margin-top: 1.7rem; }
   .contact__fields > label { display: grid; gap: .35rem; font-weight: 650; }
   .contact__fields input:not([type="checkbox"]), select, textarea { width: 100%; border: 1px solid #8e8a81; background: #fffefa; padding: .65rem .75rem; min-height: 46px; font-weight: 400; }
   .contact__fields [type="checkbox"] { width: 1rem; height: 1rem; flex: none; margin-top: .2rem; accent-color: var(--achv-accent-text); }
-  fieldset { border-block: 1px solid var(--achv-draft-rule); padding: .9rem 0 1.1rem; min-width: 0; }
+  fieldset { border-block: 1px solid var(--achv-rule); padding: .9rem 0 1.1rem; min-width: 0; }
   legend { font-weight: 650; }
   legend span { font-weight: 400; color: var(--achv-muted); }
   .contact__checks { display: grid; gap: .65rem; }
@@ -126,7 +126,7 @@ const interests = [
   .contact__consent a, address a { text-decoration: underline; text-underline-offset: .2em; }
   address { display: grid; gap: .5rem; margin-top: .8rem; font-style: normal; }
   .contact__details .achv-link { margin-top: 1rem; }
-  .faq { border-top: 2px solid var(--achv-blue); padding-block: 2rem var(--achv-section-space); }
+  .faq { border-top: 2px solid var(--achv-dark); padding-block: 2rem var(--achv-section-space); }
   .faq h2 { margin-bottom: 1.5rem; }
   .faq details { border-bottom: 1px solid var(--achv-rule); }
   .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; font-size: 1rem; font-weight: 700; }
