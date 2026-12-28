@@ -10,7 +10,7 @@ Public tenders come with heavy compliance, tight technical specs, and zero room 
 
 ### Contracting & Subcontracting Support
 
-We work shoulder to shoulder with Maltese contractors and specialist trades—stepping in to provide site management, engineering coordination, shop drawings, QS support, H&S compliance, and fast technical procurement on live projects.
+We work alongside Maltese contractors and specialist trades on live projects. We can step in to manage the site, coordinate engineering and shop drawings, support quantity surveying and health and safety compliance, and source specialist materials quickly.
 
 ### Heritage, Studios & Specialist Builds
 

@@ -16,11 +16,11 @@
     "reasons": [
       {
         "title": "Everything under one roof.",
-        "text": "Architecture, interiors, structural and MEP engineering, QS, H&S, site management, power, and supply—coordinated by one accountable team from day one."
+        "text": "From day one, one team coordinates architecture, interiors, structural and MEP engineering, quantity surveying, health and safety, site management, power and technical supply."
       },
       {
         "title": "Designs that actually work on site.",
-        "text": "Because we also manage live sites, run crews for contractors, and price real tenders, our drawings aren't just pretty renders—they are buildable, compliant, and costed properly."
+        "text": "We manage sites, coordinate crews and price tenders. That experience helps us produce drawings that contractors can build from, with costs and compliance considered from the start."
       },
       {
         "title": "Direct senior access.",
@@ -49,7 +49,7 @@
     ],
     "sectorsLink": "See Our Sectors & Track Record",
     "ctaTitle": "Planning a development, pricing a tender, or need a site sorted?",
-    "ctaBody": "Bring us in early—or bring us in when a live job needs rescuing. Tell us what you’re building and we’ll show you how we can carry it from start to finish.",
+    "ctaBody": "We can help from the planning stage or step in when a job is already on site. Tell us what you’re building and we’ll show you how we can carry it from start to finish.",
     "ctaLabel": "Get in Touch"
   },
   "services": {
@@ -67,7 +67,7 @@
       "title": "Architecture, Interior Design & Engineering",
       "slug": "architecture-design-engineering",
       "href": "/services/architecture-design-engineering",
-      "overview": "Concept design, Planning Authority (PA) applications, full commercial and residential interiors, structural and civil engineering, and complete MEP design—coordinated together so drawings match, permits move, and sites don't stall.",
+      "overview": "We coordinate concept design, Planning Authority applications, commercial and residential interiors, structural and civil engineering, and MEP design. Keeping the drawings aligned helps avoid delays with permits and construction.",
       "cardLink": "Architecture, Design & Engineering",
       "footerLabel": "Architecture, Design & Engineering",
       "phase": "Concept, permits & technical design",
@@ -79,7 +79,7 @@
       "seoTitle": "Project Management, Site Management, QS & H&S in Malta | ACHV",
       "metaDescription": "Practical project management, contractor representation and site management, quantity surveying, H&S oversight, and technical coordination in Malta.",
       "headline": "Keep your site moving, your budget tight, and your standards high.",
-      "subheadline": "Whether you’re a developer needing independent client-side control, or a contractor needing an experienced hand running the site and directing crews—we work on fixed day rates or ongoing retainers.",
+      "subheadline": "We represent developers independently and help contractors run their sites and coordinate crews. You can work with us on a fixed day rate or an ongoing retainer.",
       "title": "Project, Commercial & Site Management",
       "slug": "project-commercial-site-management",
       "href": "/services/project-commercial-site-management",
@@ -126,7 +126,7 @@
   ],
   "how": {
     "seoTitle": "How We Work | ACHV Malta",
-    "metaDescription": "Discover how ACHV operates as a one-stop multidisciplinary consultancy in Malta—combining design, engineering, site management, power, and supply.",
+    "metaDescription": "See how ACHV brings design, engineering, site management, power systems and technical supply together for projects in Malta.",
     "headline": "One port of call. Start to finish.",
     "subheadline": "ACHV was built to give Malta’s developers, contractors, and subcontractors a faster, sharper, more practical alternative to traditional project consultancies.",
     "ctaTitle": "Ready to put one accountable team behind your project?",
@@ -136,7 +136,7 @@
     "seoTitle": "Sectors & Experience | ACHV Malta",
     "metaDescription": "See the commercial developments, public infrastructure, contracting, and specialist projects ACHV supports across Malta.",
     "headline": "Experience where the details actually matter.",
-    "subheadline": "We support developers, contractors, commercial brands, and public authorities across Malta—in environments where compliance is strict and missed deadlines aren’t forgiven."
+    "subheadline": "We support developers, contractors, commercial brands and public authorities across Malta on projects with strict compliance requirements and tight deadlines."
   },
   "contact": {
     "seoTitle": "Contact ACHV | Malta",
@@ -150,11 +150,11 @@
       },
       {
         "question": "Do you employ your own construction or finishing crews?",
-        "answer": "No. We don’t carry a direct building payroll or quote small domestic renovations. That’s deliberate it lets us stay focused on design, engineering, management, and supply without conflicts of interest. On site, we either represent the client independently, step in to manage a contractor’s own crews, or oversee larger commercial builds through our vetted, BCA-licensed construction and certified MEP partners."
+        "answer": "No. We don’t carry a direct building payroll or quote small domestic renovations. That lets us stay focused on design, engineering, management, and supply without conflicts of interest. On site, we either represent the client independently, step in to manage a contractor’s own crews, or oversee larger commercial builds through our vetted, BCA-licensed construction and certified MEP partners."
       },
       {
         "question": "How do you work with contractors and subcontractors?",
-        "answer": "We act as an extension of your team. Whether you need a dedicated Site Manager to run crews and logistics, engineering and shop-drawing coordination, Quantity Surveying to protect your margins and variations, H&S compliance, or specialist materials sourced fast we plug straight into your live jobs without adding permanent overhead."
+        "answer": "We act as an extension of your team. Whether you need a dedicated Site Manager to run crews and logistics, engineering and shop-drawing coordination, Quantity Surveying to protect your margins and variations, H&S compliance, or help sourcing specialist materials quickly, we can step in on a live job without adding permanent overhead."
       },
       {
         "question": "Can you service a generator we didn’t buy from you?",
@@ -162,7 +162,7 @@
       },
       {
         "question": "Do you hold stock of Hevadex products, interior finishes, or marine spares in Malta?",
-        "answer": "No we don’t run a retail counter or keep warehouse stock. Everything in our Technical Supply division is ordered directly to your specification against a deposit so you get fresh product and sharp pricing."
+        "answer": "No. We don’t run a retail counter or keep warehouse stock. Everything in our Technical Supply division is ordered directly to your specification against a deposit so you get fresh product and sharp pricing."
       }
     ]
   },

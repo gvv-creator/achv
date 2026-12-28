@@ -22,7 +22,7 @@ An interior only works when aesthetics, lighting, acoustics, durability, and bud
 
 * **Bespoke Joinery & Custom Detailing:** Full workshop and fabrication drawings for reception desks, bars, kitchens, feature walls, and fitted cabinetry.
 
-* **FF&E Specification & Procurement Alignment:** Selecting furniture, fixtures, lighting, and architectural finishes that match your budget and lead times—with direct sourcing available through ACHV Technical Supply.
+* **FF&E Specification & Procurement Alignment:** Selecting furniture, fixtures, lighting, and architectural finishes that match your budget and lead times. ACHV Technical Supply can also source these items directly.
 
 * **Brand Rollouts & Commercial Refits:** Translating brand guidelines into buildable Maltese retail, food & beverage, and office spaces on tight turnaround schedules.
 

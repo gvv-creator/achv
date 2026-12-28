@@ -1,6 +1,6 @@
 export const projects = [
   {
-    title: "Trident Park — Project Management",
+    title: "Trident Park (Project Management)",
     slug: "trident-park-project-management",
     location: "Mrieħel, Malta",
     sector: "Commercial / Business Park",
@@ -16,7 +16,7 @@ export const projects = [
       "The project demonstrates ACHV’s ability to manage complex construction packages with the discipline expected on major national developments.",
   },
   {
-    title: "Broadercasting Hub, Kordin — Civil Works & Finishes",
+    title: "Broadercasting Hub, Kordin (Civil Works & Finishes)",
     slug: "broadercasting-hub-kordin-civil-works-finishes",
     location: "Kordin, Malta",
     sector: "Commercial / Media Infrastructure",
@@ -32,7 +32,7 @@ export const projects = [
       "The project confirms ACHV’s operational capacity and ability to execute large-scale civil and finishing works directly.",
   },
   {
-    title: "Mercury Towers — Internal Finishes & Package Delivery",
+    title: "Mercury Towers (Internal Finishes & Package Delivery)",
     slug: "mercury-towers-internal-finishes-package-delivery",
     location: "St Julian’s, Malta",
     sector: "Mixed-Use / Hospitality / High-Rise",
@@ -62,7 +62,7 @@ export const projects = [
       "The project demonstrates ACHV’s ability to manage specialist packages within major developments where finish quality, coordination and programme discipline are essential.",
   },
   {
-    title: "Triq Paceville — Road Construction",
+    title: "Triq Paceville (Road Construction)",
     slug: "triq-paceville-road-construction",
     location: "Paceville, Malta",
     sector: "Infrastructure / Urban Logistics",
@@ -83,7 +83,7 @@ export const projects = [
       "The project proves ACHV’s ability to execute road and civil works in highly constrained, high-traffic locations.",
   },
   {
-    title: "Triq D’Homedes, Isla — Constrained Street Works",
+    title: "Triq D’Homedes, Isla (Constrained Street Works)",
     slug: "triq-dhomedes-isla-constrained-street-works",
     location: "Isla, Malta",
     sector: "Infrastructure / Historic Urban Environment",
@@ -99,7 +99,7 @@ export const projects = [
       "The project demonstrates ACHV’s capability to operate in dense, historic and access-constrained urban locations.",
   },
   {
-    title: "Fluid Drive-Through — Mrieħel",
+    title: "Fluid Drive-Through, Mrieħel",
     slug: "fluid-drive-through-mriehel",
     location: "Mrieħel, Malta",
     sector: "Commercial / Industrial",
@@ -115,7 +115,7 @@ export const projects = [
       "The project confirms ACHV’s ability to deliver construction works in active, traffic-sensitive commercial environments.",
   },
   {
-    title: "Palazzo Ferreria — Heritage Restoration & Upgrading",
+    title: "Palazzo Ferreria (Heritage Restoration & Upgrading)",
     slug: "palazzo-ferreria-heritage-restoration-upgrading",
     location: "Valletta, Malta",
     sector: "Heritage / Restoration",
@@ -145,7 +145,7 @@ export const projects = [
       "The project demonstrates ACHV’s ability to work inside heritage buildings where craftsmanship, sensitivity, sequencing and respect for historic detail are critical.",
   },
   {
-    title: "Chamber of Commerce — Valletta",
+    title: "Chamber of Commerce, Valletta",
     slug: "chamber-of-commerce-valletta-restoration",
     location: "Valletta, Malta",
     sector: "Heritage / Commercial",
@@ -161,7 +161,7 @@ export const projects = [
       "The project proves ACHV’s ability to work in occupied heritage buildings while protecting both operations and architectural integrity.",
   },
   {
-    title: "Farsons Old Brew House — Finishes Management",
+    title: "Farsons Old Brew House (Finishes Management)",
     slug: "farsons-old-brew-house-finishes-management",
     location: "Malta",
     sector: "Industrial Heritage / Commercial",
@@ -181,7 +181,7 @@ export const projects = [
       "The project shows ACHV’s ability to manage finishes within complex heritage and adaptive-reuse settings.",
   },
   {
-    title: "MasterChef Malta — Set Build Management",
+    title: "MasterChef Malta (Set Build Management)",
     slug: "masterchef-malta-set-build-management",
     location: "Malta",
     sector: "Television / Production",
@@ -203,7 +203,7 @@ export const projects = [
       "The project demonstrates ACHV’s ability to deliver under high-pressure, time-critical conditions where deadlines cannot move.",
   },
   {
-    title: "McDonald’s Malta Naxxar Outlet — Refurbishment",
+    title: "McDonald’s Malta Naxxar Outlet (Refurbishment)",
     slug: "mcdonalds-malta-naxxar-outlet-refurbishment",
     location: "Naxxar, Malta",
     sector: "Food & Beverage / Commercial Refurbishment",
@@ -241,7 +241,7 @@ export const projects = [
       "The project demonstrates ACHV’s ability to deliver high-speed commercial refurbishment works for a recognised international food and beverage brand.",
   },
   {
-    title: "INDIS Ta’ Qali — Infrastructure & Civil Works",
+    title: "INDIS Ta’ Qali (Infrastructure & Civil Works)",
     slug: "indis-ta-qali-infrastructure-civil-works",
     location: "Ta’ Qali, Malta",
     sector: "Industrial / Infrastructure",
@@ -272,7 +272,7 @@ export const projects = [
       "The project demonstrates ACHV’s capability in serious civil and infrastructural works beyond finishing and project management alone.",
   },
   {
-    title: "Maritime House — Civil & Infrastructure Works",
+    title: "Maritime House (Civil & Infrastructure Works)",
     slug: "maritime-house-civil-infrastructure-works",
     location: "Malta",
     sector: "Public / Infrastructure",
@@ -301,7 +301,7 @@ export const projects = [
       "The project reinforces ACHV’s capability to deliver technical civil works in existing building environments where access, structure and sequencing matter.",
   },
   {
-    title: "Għaxaq Housing Authority — Lift Shaft Works",
+    title: "Għaxaq Housing Authority (Lift Shaft Works)",
     slug: "ghaxaq-housing-authority-lift-shaft-works",
     location: "Għaxaq, Malta",
     sector: "Public Housing / Accessibility Infrastructure",
@@ -328,7 +328,7 @@ export const projects = [
       "The project demonstrates ACHV’s ability to deliver accessibility-related infrastructure within existing public housing environments.",
   },
   {
-    title: "MIA Billboards — Finishes & Installation Works",
+    title: "MIA Billboards (Finishes & Installation Works)",
     slug: "mia-billboards-finishes-installation-works",
     location: "Malta International Airport, Malta",
     sector: "Airport / Commercial Display Infrastructure",
@@ -357,7 +357,7 @@ export const projects = [
       "The project demonstrates ACHV’s ability to deliver controlled finishing works in sensitive, high-traffic commercial environments.",
   },
   {
-    title: "Hard Rock Hotel — Spa & Gym Fit-Out Works",
+    title: "Hard Rock Hotel (Spa & Gym Fit-Out Works)",
     slug: "hard-rock-hotel-spa-gym-fit-out-works",
     location: "Malta",
     sector: "Hospitality / Wellness",
@@ -386,7 +386,7 @@ export const projects = [
       "The project shows ACHV’s ability to deliver complex fit-out packages where services coordination, partitioning and finishing preparation must be tightly managed.",
   },
   {
-    title: "Saint George’s Shopping Mall — Interior Fit-Out Works",
+    title: "Saint George’s Shopping Mall (Interior Fit-Out Works)",
     slug: "saint-georges-shopping-mall-interior-fit-out-works",
     location: "St Julian’s, Malta",
     sector: "Retail / Commercial",
