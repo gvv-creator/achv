@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import EditorialCopy from "../components/EditorialCopy.astro";
+import CTASection from "../components/CTASection.astro";
+import { Content as SectorCopy } from "../copy/sectors.md";
+import { pageMedia } from "../data/page-media";
+import { sectors } from "../data/site-copy.json";
+
+const projects = [
+  { title: "McDonald’s Naxxar", href: "/projects#mcdonalds-malta-naxxar-outlet-refurbishment", image: pageMedia.naxxar },
+  { title: "INDIS Ta’ Qali", href: "/projects#indis-ta-qali-infrastructure-civil-works", image: pageMedia.indis },
+  { title: "Palazzo Ferreria", href: "/projects#palazzo-ferreria-heritage-restoration-upgrading", image: pageMedia.palazzo },
+];
+---
+
+<BaseLayout title={sectors.seoTitle} description={sectors.metaDescription}>
+  <PageIntro label="Sectors & Track Record" title={sectors.headline} description={sectors.subheadline} media={pageMedia.hardRock}>
+    <a class="achv-text-link mt-4 text-lg" href="/projects">Browse the project portfolio</a>
+  </PageIntro>
+
+  <EditorialCopy><SectorCopy /></EditorialCopy>
+
+  <section class="track-record" aria-labelledby="track-record-title">
+    <div class="achv-wrap">
+      <div class="track-record__header">
+        <h2 id="track-record-title" class="achv-heading">Selected work</h2>
+        <a class="achv-text-link" href="/projects">Browse all projects</a>
+      </div>
+      <ul class="track-record__grid">
+        {projects.map(({ title, href, image }) => (
+          <li>
+            <a href={href}>
+              <img src={image.src} alt={image.alt} width={image.width} height={image.height} style={{ objectPosition: image.position }} loading="lazy" decoding="async" />
+              <span>{title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .track-record { background: var(--achv-blueprint); padding-block: var(--achv-section-space); color: var(--achv-blue); }
+  .track-record__header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 1.4rem; margin-bottom: 1.55rem; }
+  .track-record__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+  .track-record__grid a { display: block; border-bottom: 1px solid var(--achv-draft-rule); font-size: clamp(1.1rem, 2vw, 1.65rem); font-weight: 720; }
+  .track-record__grid a:hover span { text-decoration: underline; text-underline-offset: .23em; }
+  .track-record__grid img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; background: var(--achv-blue); }
+  .track-record__grid span { display: block; padding-block: .7rem; }
+  @media (max-width: 42rem) {
+    .track-record__grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .track-record__grid img { aspect-ratio: 1.35; }
+  }
+</style>

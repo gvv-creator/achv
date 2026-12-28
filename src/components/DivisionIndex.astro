@@ -1,0 +1,32 @@
+---
+import { divisions } from "../data/site-copy.json";
+
+interface Props {
+  showPhases?: boolean;
+}
+
+const { showPhases = false } = Astro.props;
+---
+
+<ol class="division-index">
+  {divisions.map((division, index) => (
+    <li>
+      <p class="achv-label division-index__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</p>
+      <h3>{division.title}</h3>
+      {showPhases && <p class="achv-label division-index__phase">{division.phase}</p>}
+      <p class="division-index__description">{division.overview}</p>
+      <a class="achv-text-link" href={division.href}>{division.cardLink}</a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .division-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 5vw, 5rem); }
+  li { border-top: 1px solid var(--achv-draft-rule); padding-block: 1.2rem .5rem; display: flex; flex-direction: column; align-items: flex-start; }
+  .division-index__number { color: var(--achv-accent-text); }
+  h3 { font-size: clamp(1.6rem, 3.2vw, 3.15rem); font-weight: 750; line-height: 1.04; letter-spacing: -.055em; margin: .55rem 0 .6rem; text-wrap: pretty; }
+  .division-index__phase { color: var(--achv-blue); margin-block: .1rem .5rem; }
+  .division-index__description { max-width: 62ch; line-height: 1.6; margin-bottom: .85rem; }
+  .achv-text-link { margin-top: auto; }
+  @media (max-width: 43rem) { .division-index { grid-template-columns: 1fr; gap: 1.25rem; } }
+</style>

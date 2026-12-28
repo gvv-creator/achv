@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Button from "../components/Button.astro";
+import PageIntro from "../components/PageIntro.astro";
 ---
 
 <BaseLayout
@@ -8,19 +8,14 @@ import Button from "../components/Button.astro";
   description="ACHV has received your project enquiry and will review the information submitted."
   robots="noindex, follow"
 >
-  <section class="flex min-h-[70vh] items-center px-6 py-24">
-    <div class="mx-auto max-w-3xl text-center">
-      <p class="text-sm font-semibold uppercase tracking-[0.3em] text-[#b08a57]">Enquiry received</p>
-      <h1 class="mt-5 text-5xl font-semibold">
-        Thank you — your enquiry has been received.
-      </h1>
-      <p class="mt-6 text-lg leading-8 text-black/65">
-        ACHV has received your project enquiry. Our team will review the information and respond as soon as possible.
-      </p>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <Button href="/">Back to Home</Button>
-        <Button href="/projects" variant="outline">View Projects</Button>
-      </div>
+  <PageIntro
+    label="Enquiry received"
+    title="Thank you. Your enquiry has been received."
+    description="Our team will review the information and get back to you."
+  >
+    <div class="mt-4 flex flex-wrap gap-4">
+      <a class="achv-text-link" href="/">Back to Home</a>
+      <a class="achv-text-link" href="/projects">View Projects</a>
     </div>
-  </section>
+  </PageIntro>
 </BaseLayout>

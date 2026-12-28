@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import EditorialCopy from "../components/EditorialCopy.astro";
+import CTASection from "../components/CTASection.astro";
+import { Content, getHeadings } from "../copy/how-we-work.md";
+import { how } from "../data/site-copy.json";
+import { pageMedia } from "../data/page-media";
+
+const headings = (await getHeadings()).filter(({ depth }) => depth === 2);
+---
+
+<BaseLayout title={how.seoTitle} description={how.metaDescription} pageType="AboutPage">
+  <PageIntro label="How We Work" title={how.headline} description={how.subheadline} media={pageMedia.mercuryFitout} />
+  <EditorialCopy {headings} timeline><Content /></EditorialCopy>
+  <CTASection title={how.ctaTitle} label={how.ctaLabel} />
+</BaseLayout>

@@ -1,22 +1,42 @@
 ---
-import Button from "./Button.astro";
-import { company } from "../data/company";
+interface Props {
+  title?: string;
+  body?: string;
+  label?: string;
+  href?: string;
+}
+
+const { title = "Let’s talk through your project.", body, label = "Let’s Talk", href = "/contact" } = Astro.props;
 ---
 
-<section class="bg-[#1f2a24] px-6 py-24 text-white">
-  <div class="mx-auto max-w-7xl">
-    <div class="max-w-3xl">
-      <p class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-[#d8d0c3]">Start your project</p>
-      <h2 class="text-4xl font-semibold tracking-tight md:text-6xl">
-        Have a project in mind? Let’s build it properly.
-      </h2>
-      <p class="mt-6 text-lg leading-8 text-white/70">
-        Tell us what you are planning. ACHV will review the scope and advise on the right route from design to delivery.
-      </p>
-      <div class="mt-10 flex flex-wrap gap-4">
-        <Button href="/contact" variant="light">Request a Project Review</Button>
-        <Button href={company.whatsapp} variant="lightOutline">Message on WhatsApp</Button>
-      </div>
+<section class="project-cta" aria-labelledby="project-cta-heading">
+  <div class="achv-wrap project-cta__inner">
+    <div>
+      <h2 id="project-cta-heading" class="achv-heading">{title}</h2>
+      {body && <p>{body}</p>}
+    </div>
+    <div class="project-cta__actions">
+      <a class="achv-text-link project-cta__link" href={href}>{label}</a>
     </div>
   </div>
 </section>
+
+<style>
+  .project-cta {
+    background: var(--achv-blue);
+    color: var(--achv-paper);
+    padding-block: clamp(2.75rem, 6vw, 5.5rem);
+  }
+  .project-cta__inner,
+  .project-cta__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+  }
+  .project-cta h2 { max-width: 23ch; font-size: clamp(2.35rem, 4.6vw, 4.75rem); text-wrap: pretty; }
+  .project-cta__inner p { max-width: 58ch; line-height: 1.6; margin-top: 1rem; color: #d7e3e7; }
+  .project-cta__link { font-size: clamp(1.05rem, 1.7vw, 1.35rem); }
+  .project-cta__link:hover { color: #ff83c5; }
+</style>

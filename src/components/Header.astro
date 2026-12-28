@@ -1,106 +1,81 @@
 ---
 import { navigation } from "../data/navigation";
 import { company } from "../data/company";
+import { divisions } from "../data/site-copy.json";
+import ServiceMenu from "./ServiceMenu.astro";
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
-
-const isActive = (href: string) => {
-  if (href === "/") {
-    return currentPath === "/";
-  }
-
-  return currentPath === href || currentPath.startsWith(`${href}/`);
-};
+const links = navigation.filter(({ href }) => href !== "/services" && href !== "/contact");
 ---
 
-<header class="sticky top-0 z-50 border-b border-black/10 bg-[#f7f4ef]/90 backdrop-blur">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-    <a
-      href="/"
-      aria-label="ACHV Ltd. home"
-      class="inline-flex items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57]"
-    >
-      <img
-        src={company.logos.black}
-        alt="ACHV Ltd."
-        width="112"
-        height="32"
-        class="h-8 w-auto"
-      />
+<header class="site-header">
+  <div class="achv-wrap site-header__bar">
+    <a class="site-header__brand" href="/" aria-label="ACHV Ltd. home">
+      <img src={company.logos.black} alt="ACHV Ltd." width="340" height="120" />
     </a>
 
-    <nav class="hidden items-center gap-8 text-sm font-medium md:flex" aria-label="Primary navigation">
-      {
-        navigation.map((item) => (
-          <a
-            href={item.href}
-            aria-current={isActive(item.href) ? "page" : undefined}
-            class:list={[
-              "transition hover:text-[#b08a57] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57]",
-              isActive(item.href) ? "text-[#b08a57]" : undefined,
-            ]}
-          >
-            {item.label}
-          </a>
-        ))
-      }
+    <nav class="site-header__desktop" aria-label="Primary navigation">
+      <ServiceMenu {divisions} {currentPath} />
+      {links.map(({ label, href }) => (
+        <a href={href} aria-current={currentPath === href ? "page" : undefined}>{label}</a>
+      ))}
     </nav>
 
-    <a
-      href={company.whatsapp}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="hidden min-h-11 items-center rounded-full bg-[#161616] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#b08a57] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57] md:inline-flex"
-    >
-      Start a Project
+    <a class="achv-text-link site-header__action" href="/contact" aria-current={currentPath === "/contact" ? "page" : undefined}>
+      Let’s Talk
     </a>
 
-    <button
-      type="button"
-      data-mobile-menu-toggle
-      aria-controls="mobile-menu"
-      aria-expanded="false"
-      class="inline-flex min-h-11 items-center rounded-full border border-black/10 px-4 py-2 text-sm font-semibold text-[#161616] transition hover:border-[#161616] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57] md:hidden"
-    >
-      Menu
+    <button class="site-header__toggle" type="button" data-mobile-menu-toggle aria-controls="mobile-menu" aria-expanded="false">
+      Menu <span aria-hidden="true"></span>
     </button>
   </div>
 
-  <nav
-    id="mobile-menu"
-    data-mobile-menu
-    hidden
-    class="border-t border-black/10 px-6 py-4 text-sm font-medium md:hidden"
-    aria-label="Primary navigation mobile"
-  >
-    <div class="grid gap-2">
-      {
-        navigation.map((item) => (
-          <a
-            href={item.href}
-            aria-current={isActive(item.href) ? "page" : undefined}
-            class:list={[
-              "min-h-11 rounded-full px-4 py-3 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57]",
-              isActive(item.href)
-                ? "bg-[#161616] text-white"
-                : "text-[#161616]/75 hover:bg-white hover:text-[#b08a57]",
-            ]}
-          >
-            {item.label}
-          </a>
-        ))
-      }
-      <a
-        href={company.whatsapp}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mt-2 inline-flex min-h-11 items-center justify-center rounded-full bg-[#161616] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#b08a57] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57]"
-      >
-        Start a Project
-      </a>
+  <nav id="mobile-menu" class="site-header__mobile" data-mobile-menu hidden aria-label="Primary navigation mobile">
+    <div class="achv-wrap">
+      <ServiceMenu {divisions} {currentPath} />
+      {links.map(({ label, href }) => (
+        <a href={href} aria-current={currentPath === href ? "page" : undefined}>{label}</a>
+      ))}
+      <a href="/contact" aria-current={currentPath === "/contact" ? "page" : undefined}>Let’s Talk</a>
     </div>
   </nav>
 </header>
+
+<style>
+  .site-header { position: sticky; inset-block-start: 0; z-index: 50; background: var(--achv-paper); }
+  .site-header__bar { min-height: 64px; display: flex; justify-content: space-between; align-items: center; }
+  .site-header__brand { display: block; margin-inline-start: -.85rem; }
+  .site-header__brand img { display: block; width: 8.5rem; height: auto; }
+  .site-header__desktop, .site-header__action, .site-header__mobile { display: none; }
+  .site-header a[aria-current="page"] { color: var(--achv-accent-text); }
+  .site-header__toggle { display: inline-flex; min-height: 44px; align-items: center; gap: .75rem; font-size: .9rem; font-weight: 700; cursor: pointer; }
+  .site-header__toggle span { display: block; width: 1rem; height: .42rem; border-block: 1px solid currentColor; }
+  .site-header__toggle[aria-expanded="true"] span { color: var(--achv-accent-text); }
+
+  @media (max-width: 63.999rem) {
+    .site-header { border-bottom: 1px solid #d5d1ca; }
+    .site-header__mobile:not([hidden]) { display: block; border-top: 1px solid var(--achv-rule); padding-block: .5rem; max-height: calc(100dvh - 64px); overflow-y: auto; }
+    .site-header__mobile a { display: flex; align-items: center; min-height: 46px; font-size: 1.1rem; font-weight: 700; }
+    .site-header__mobile a + a { border-top: 1px solid var(--achv-rule); }
+  }
+
+  @media (min-width: 64rem) {
+    .site-header { position: fixed; inset-block: 0; inset-inline-start: 0; width: var(--achv-rail-width); border-inline-end: 1px solid #d5d1ca; }
+    .site-header__bar { width: auto; min-height: 100%; padding: 1.55rem clamp(1.15rem, 2.15vw, 2.25rem) clamp(1.25rem, 4.3vh, 3rem); flex-direction: column; justify-content: flex-start; align-items: flex-start; }
+    .site-header__brand { width: 100%; margin-inline: -12.5%; }
+    .site-header__brand img { width: 125%; max-width: none; }
+    .site-header__desktop { display: grid; gap: .55rem; margin-top: clamp(1.65rem, 2.4vw, 2.35rem); font-size: clamp(1rem, 1.4vw, 1.37rem); font-weight: 700; line-height: 1.13; }
+    .site-header__desktop a { display: flex; align-items: center; min-height: 44px; }
+    .site-header__desktop a:hover { text-decoration: underline; text-underline-offset: .29em; }
+    .site-header__action { display: inline-flex; margin-top: auto; font-size: clamp(1.05rem, 1.55vw, 1.45rem); }
+    .site-header__toggle { display: none; }
+  }
+
+  @media (min-width: 64rem) and (max-height: 31rem) {
+    .site-header { overflow-y: auto; }
+    .site-header__desktop { margin-block: .5rem 1rem; }
+  }
+</style>
 
 <script>
   (() => {
@@ -111,13 +86,14 @@ const isActive = (href: string) => {
       return;
     }
 
-    const focusableSelector = 'a[href], button:not([disabled])';
-    let returnFocusTarget = null;
+    const focusableSelector = 'a[href], summary, button:not([disabled])';
+    let returnFocusTarget: HTMLElement | null = null;
+    const desktop = window.matchMedia("(min-width: 64rem)");
 
     const getFocusableElements = () => [
       toggle,
-      ...Array.from(menu.querySelectorAll(focusableSelector)).filter(
-        (element) => element instanceof HTMLElement && !element.hasAttribute("hidden"),
+      ...Array.from(menu.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+        (element) => element.getClientRects().length > 0,
       ),
     ];
 
@@ -127,7 +103,7 @@ const isActive = (href: string) => {
       returnFocusTarget = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       menu.hidden = false;
       toggle.setAttribute("aria-expanded", "true");
-      menu.querySelector(focusableSelector)?.focus({ preventScroll: true });
+      menu.querySelector<HTMLElement>(focusableSelector)?.focus({ preventScroll: true });
     };
 
     const closeMenu = (returnFocus = true) => {
@@ -141,6 +117,12 @@ const isActive = (href: string) => {
       returnFocusTarget = null;
     };
 
+    desktop.addEventListener("change", (event) => {
+      if (event.matches && isOpen()) {
+        closeMenu(false);
+      }
+    });
+
     toggle.addEventListener("click", () => {
       if (isOpen()) {
         closeMenu(false);
@@ -152,13 +134,17 @@ const isActive = (href: string) => {
     menu.addEventListener("click", (event) => {
       const target = event.target;
 
-      if (target instanceof HTMLAnchorElement) {
+      if (target instanceof Element && target.closest("a[href]")) {
         closeMenu(false);
       }
     });
 
     document.addEventListener("keydown", (event) => {
       if (!isOpen()) {
+        return;
+      }
+
+      if (event.defaultPrevented) {
         return;
       }
 

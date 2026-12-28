@@ -1,68 +1,74 @@
 ---
 import { company } from "../data/company";
 import { navigation } from "../data/navigation";
+import { divisions, footer } from "../data/site-copy.json";
 ---
 
-<footer class="bg-[#161616] text-white">
-  <div class="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-5">
-    <div class="md:col-span-2">
-      <img
-        src={company.logos.white}
-        alt="ACHV Ltd."
-        width="140"
-        height="40"
-        class="h-10 w-auto"
-      />
-      <p class="mt-4 max-w-md text-white/70">
-        Design-led project management, construction and finishes from design stage to completion across Malta and the EU27.
-      </p>
-    </div>
-
-    <div>
-      <p class="font-semibold">Contact</p>
-      <div class="mt-4 space-y-2 text-sm text-white/70">
-        <p>{company.email}</p>
-        <a href={`tel:${company.tel}`} class="block transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57]">{company.phone}</a>
-        <p>{company.location}</p>
-      </div>
-    </div>
-
-    <div>
-      <p class="font-semibold">Explore</p>
-      <div class="mt-4 space-y-2 text-sm text-white/70">
-        {
-          navigation.map((item) => (
-            <a
-              href={item.href}
-              class="block transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57]"
-            >
-              {item.label}
-            </a>
-          ))
-        }
-      </div>
-    </div>
-
-    <div>
-      <p class="font-semibold">Legal</p>
-      <div class="mt-4 space-y-2 text-sm text-white/70">
-        <a href="/privacy-policy" class="block transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57]">Privacy Policy</a>
-        <a href="/cookie-policy" class="block transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57]">Cookie Policy</a>
-        <button type="button" data-consent-settings class="block text-left transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57]">
-          Cookie Settings
-        </button>
+<footer class="site-footer">
+  <div class="achv-wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a href="/" aria-label="ACHV Ltd. home">
+          <img src={company.logos.white} alt="ACHV Ltd." width="620" height="220" loading="lazy" />
+        </a>
+        <p>{footer}</p>
       </div>
 
-      <p class="mt-8 font-semibold">Social</p>
-      <div class="mt-4 space-y-2 text-sm text-white/70">
-        <a href={company.social.facebook} target="_blank" rel="noopener noreferrer" class="block transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57]">Facebook</a>
-        <a href={company.social.instagram} target="_blank" rel="noopener noreferrer" class="block transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57]">Instagram</a>
-        <a href={company.social.linkedin} target="_blank" rel="noopener noreferrer" class="block transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b08a57]">LinkedIn</a>
+      <div>
+        <h2 class="achv-label">Site</h2>
+        <ul>
+          {divisions.map(({ href, footerLabel }) => <li><a href={href}>{footerLabel}</a></li>)}
+          {navigation.filter(({ href }) => href !== "/services").map(({ label, href }) => <li><a href={href}>{href === "/sectors" ? "Sectors" : label}</a></li>)}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="achv-label">Contact</h2>
+        <ul>
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li><a href={`tel:${company.tel}`}>{company.phone}</a></li>
+          <li>{company.location}</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="achv-label">Legal & social</h2>
+        <ul>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/cookie-policy">Cookie Policy</a></li>
+          <li><button type="button" data-consent-settings>Cookie Settings</button></li>
+          <li class="site-footer__social">
+            <a href={company.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href={company.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={company.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </li>
+        </ul>
       </div>
     </div>
-  </div>
-
-  <div class="border-t border-white/10 px-6 py-6 text-center text-sm text-white/50">
-    © {new Date().getFullYear()} ACHV Ltd. All rights reserved.
+    <p class="site-footer__legal">© {new Date().getFullYear()} ACHV Ltd. All rights reserved.</p>
   </div>
 </footer>
+
+<style>
+  .site-footer { background: #101210; color: var(--achv-paper); padding-top: clamp(2.75rem, 5vw, 5rem); }
+  .site-footer__grid { display: grid; grid-template-columns: 1.2fr .8fr 1fr 1.2fr; gap: 2rem; }
+  .site-footer__grid > div + div { border-left: 1px solid #52564e; padding-left: 1.5rem; }
+  .site-footer__brand a { display: inline-block; }
+  .site-footer__brand img { width: 10.5rem; height: auto; margin: -.35rem 0 0 -.4rem; }
+  .site-footer__brand p { margin-top: .75rem; max-width: 39ch; }
+  .site-footer__grid ul { display: grid; gap: .55rem; margin-top: .85rem; }
+  .site-footer__grid ul,
+  .site-footer__brand p { font-size: .875rem; color: #c8c5bb; }
+  .site-footer button { cursor: pointer; }
+  .site-footer a:hover,
+  .site-footer button:hover { color: white; text-decoration: underline; text-underline-offset: .25em; }
+  .site-footer__social { display: flex; flex-wrap: wrap; gap: .5rem .85rem; margin-top: .65rem; }
+  .site-footer__legal { border-top: 1px solid #52564e; margin-top: 2.5rem; padding-block: 1rem; color: #c8c5bb; font-size: .75rem; }
+  @media (max-width: 54rem) {
+    .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+    .site-footer__grid > div + div { border-left: 0; padding-left: 0; }
+  }
+  @media (max-width: 25rem) {
+    .site-footer__brand { grid-column: 1 / -1; }
+  }
+</style>

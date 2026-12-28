@@ -13,8 +13,8 @@ export const company = {
   },
   website: "https://www.achv.today",
   positioning:
-    "Design-led project management, construction and finishes from design stage to completion.",
-  markets: ["Malta", "EU27"],
+    "Malta-based multidisciplinary project and technical services for developers, contractors, and subcontractors.",
+  markets: ["Malta"],
   social: {
     facebook: "https://www.facebook.com/profile.php?id=61558724295588",
     instagram: "https://www.instagram.com/__achv__/",

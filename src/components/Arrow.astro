@@ -1,0 +1,15 @@
+---
+interface Props {
+  direction?: "diagonal" | "down" | "right";
+}
+
+const { direction = "diagonal" } = Astro.props;
+const paths = {
+  diagonal: "M4 12 12 4M5 4h7v7",
+  down: "M4 4l8 8m0-7v7H5",
+  right: "M2.5 8h10m-5-5 5 5-5 5",
+};
+---
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d={paths[direction]} />
+</svg>

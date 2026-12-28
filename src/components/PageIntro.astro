@@ -1,0 +1,50 @@
+---
+import type { PageMedia } from "../data/page-media";
+
+interface Props {
+  label: string;
+  title: string;
+  description?: string;
+  media?: PageMedia;
+  compact?: boolean;
+}
+
+const { label, title, description, media, compact = false } = Astro.props;
+const hasPanel = !media && Astro.slots.has("panel");
+---
+
+<section class:list={["page-intro", { "page-intro--split": media || hasPanel, "page-intro--compact": compact, "page-intro--long-title": title.length > 58 }]}>
+  <div class="page-intro__copy">
+    <p class="achv-label page-intro__label">{label}</p>
+    <h1 class="achv-heading">{title}</h1>
+    {description && <p class="page-intro__description">{description}</p>}
+    <slot />
+  </div>
+  {media && (
+    <figure class="page-intro__media">
+      <img src={media.src} alt={media.alt} width={media.width} height={media.height} style={{ objectPosition: media.position }} decoding="async" fetchpriority="high" />
+      <figcaption>{media.caption}</figcaption>
+    </figure>
+  )}
+  {hasPanel && <div class="page-intro__panel"><slot name="panel" /></div>}
+</section>
+
+<style>
+  .page-intro { border-bottom: 1px solid var(--achv-rule); }
+  .page-intro--split { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); }
+  .page-intro__copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(2.8rem, 6vw, 6.8rem) var(--achv-gutter); }
+  .page-intro__label { border-left: 3px solid var(--achv-pink); padding-left: .7rem; margin-bottom: clamp(1.05rem, 2.45vw, 2.15rem); color: var(--achv-blue); }
+  h1 { max-width: 18ch; text-wrap: pretty; }
+  .page-intro--split h1 { font-size: clamp(2.5rem, 4.65vw, 5rem); }
+  .page-intro--long-title.page-intro--split h1 { font-size: clamp(2.35rem, 4.2vw, 4.7rem); }
+  .page-intro__description { max-width: 59ch; margin-top: 1.25rem; color: var(--achv-muted); font-size: clamp(1rem, 1.65vw, 1.25rem); line-height: 1.55; }
+  .page-intro--compact .page-intro__copy { padding-block: clamp(2.5rem, 4.9vw, 5rem); }
+  .page-intro__media { position: relative; min-height: clamp(17rem, 38vw, 36rem); overflow: hidden; background: var(--achv-blueprint); }
+  .page-intro__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  figcaption { position: absolute; inset-inline-start: 0; inset-block-end: 0; padding: .5rem .85rem; background: var(--achv-paper); font-size: .79rem; }
+  .page-intro__panel { display: flex; align-items: center; min-width: 0; padding: clamp(1.6rem, 3.75vw, 4rem); background: var(--achv-blue); color: var(--achv-paper); }
+  @media (max-width: 43rem) {
+    .page-intro--split { grid-template-columns: 1fr; }
+    .page-intro__media { min-height: clamp(15rem, 69vw, 28rem); }
+  }
+</style>

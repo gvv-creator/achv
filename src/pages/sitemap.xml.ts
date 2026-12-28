@@ -1,8 +1,12 @@
 import type { APIRoute } from "astro";
 import { company } from "../data/company";
 import { navigation } from "../data/navigation";
+import { divisions } from "../data/site-copy.json";
 
 const urls = [
+  "/",
+  "/projects",
+  ...divisions.map((division) => division.href),
   ...navigation.map((item) => item.href),
   "/privacy-policy",
   "/cookie-policy",

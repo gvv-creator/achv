@@ -1,0 +1,66 @@
+---
+import type { MarkdownInstance } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import EditorialCopy from "../../components/EditorialCopy.astro";
+import ChapterLinks from "../../components/ChapterLinks.astro";
+import CTASection from "../../components/CTASection.astro";
+import { company } from "../../data/company";
+import { pageMedia, type PageMedia } from "../../data/page-media";
+import { divisions } from "../../data/site-copy.json";
+
+export function getStaticPaths() {
+  const chapters = import.meta.glob<MarkdownInstance<Record<string, unknown>>>("../../copy/*.md", { eager: true });
+  return divisions.map((division) => ({
+    params: { division: division.slug },
+    props: { division, chapter: chapters[`../../copy/${division.slug}.md`] },
+  }));
+}
+
+const { division, chapter } = Astro.props;
+const { Content } = chapter;
+const headings = await chapter.getHeadings();
+const mediaByDivision: Record<string, PageMedia> = {
+  "architecture-design-engineering": pageMedia.palazzoStudy,
+  "project-commercial-site-management": pageMedia.indis,
+};
+const media = mediaByDivision[division.slug];
+const pageHeadings = headings.filter(({ depth }) => depth === 2);
+const scopeHeadings = headings.filter(({ depth }) => depth === 3);
+const enquiry = `/contact?division=${division.slug}`;
+const schema = [{
+  "@type": "Service",
+  name: division.title,
+  description: division.metaDescription,
+  provider: { "@id": `${company.website}/#organization` },
+  areaServed: { "@type": "Country", name: "Malta" },
+}];
+---
+
+<BaseLayout title={division.seoTitle} description={division.metaDescription} schema={schema}>
+  <PageIntro label={division.title} title={division.headline} description={division.subheadline} media={media}>
+    <a class="achv-text-link mt-4 text-lg" href={enquiry}>{division.heroCta}</a>
+    {!media && <ChapterLinks slot="panel" headings={scopeHeadings} label="Service scope" />}
+  </PageIntro>
+
+  <EditorialCopy headings={media ? pageHeadings : undefined}><Content /></EditorialCopy>
+
+  <section class="other-divisions">
+    <div class="achv-wrap">
+      <h2 class="achv-label">Other ACHV divisions</h2>
+      <ul>
+        {divisions.filter(({ slug }) => slug !== division.slug).map(({ title, href }) => <li><a href={href}>{title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+  <CTASection title={division.ctaTitle} label={division.ctaLabel} href={enquiry} />
+</BaseLayout>
+
+<style>
+  .other-divisions { padding-block: 2.25rem; background: var(--achv-blueprint); color: var(--achv-blue); }
+  .other-divisions ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem 1.4rem; margin-top: .9rem; }
+  .other-divisions li { border-top: 1px solid var(--achv-draft-rule); }
+  .other-divisions a { display: flex; align-items: center; padding-block: .6rem; min-height: 44px; line-height: 1.2; font-weight: 650; }
+  .other-divisions a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  @media (max-width: 42rem) { .other-divisions ul { grid-template-columns: 1fr; gap: 0; } }
+</style>

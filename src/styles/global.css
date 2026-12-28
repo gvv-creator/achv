@@ -1,43 +1,173 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
 :root {
-  --achv-charcoal: #161616;
-  --achv-warm-white: #f7f4ef;
-  --achv-stone: #d8d0c3;
-  --achv-brass: #b08a57;
-  --achv-green-black: #1f2a24;
+  --achv-ink: #171918;
+  --achv-paper: #ebe9e4;
+  --achv-rail-width: clamp(10rem, 15vw, 15rem);
+  --achv-header-offset: 5rem;
+  --achv-sand: #e7dfd1;
+  --achv-dark: #1b191a;
+  --achv-blue: #153950;
+  --achv-blueprint: #deebef;
+  --achv-draft-rule: #9fb6bf;
+  --achv-pink: #e6007e;
+  --achv-accent-text: #ad005a;
+  --achv-rule: #c8c0b4;
+  --achv-muted: #545650;
+  --achv-gutter: clamp(1.25rem, 4.3vw, 4.75rem);
+  --achv-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --achv-section-space: clamp(3.75rem, 7vw, 7.5rem);
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+[data-project-filter][aria-pressed="true"] {
+  border-color: var(--achv-ink);
+  background: var(--achv-ink);
+  color: white;
+}
+
 body {
-  margin: 0;
-  background: var(--achv-warm-white);
-  color: var(--achv-charcoal);
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--achv-paper);
+  color: var(--achv-ink);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+@media (min-width: 64rem) {
+  :root { --achv-header-offset: 1.5rem; }
+  body { padding-inline-start: var(--achv-rail-width); }
+}
+
+.achv-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .36em;
+}
+
+.achv-text-link:hover {
+  color: var(--achv-accent-text);
 }
 
 ::selection {
-  background: var(--achv-brass);
+  background: var(--achv-accent-text);
   color: white;
 }
 
-[data-project-filter][aria-pressed="true"] {
-  border-color: var(--achv-charcoal);
-  background: var(--achv-charcoal);
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+main [id] {
+  scroll-margin-top: var(--achv-header-offset);
+}
+
+.achv-wrap {
+  width: min(100% - var(--achv-gutter) * 2, 88rem);
+  margin-inline: auto;
+}
+
+.achv-label {
+  font-family: var(--achv-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .09em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.achv-heading {
+  font-size: clamp(2.5rem, 5.2vw, 5.25rem);
+  font-weight: 750;
+  letter-spacing: -.066em;
+  line-height: .99;
+  text-wrap: balance;
+}
+
+.achv-link,
+.achv-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  font-family: var(--achv-mono);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .055em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.achv-link {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .42em;
+  text-decoration-thickness: 1px;
+}
+
+.achv-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.achv-link svg,
+.achv-button svg {
+  flex: none;
+  transition: transform 160ms ease;
+}
+
+.achv-link:hover svg,
+.achv-button:hover svg {
+  transform: translateX(3px);
+}
+
+.achv-button {
+  min-height: 48px;
+  padding: .8rem 1.1rem;
+  border: 1px solid currentColor;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.achv-button--solid,
+.achv-button:hover {
+  border-color: var(--achv-ink);
+  background: var(--achv-ink);
+  color: var(--achv-paper);
+}
+
+.achv-button--solid:hover {
+  border-color: var(--achv-accent-text);
+  background: var(--achv-accent-text);
   color: white;
+}
+
+.achv-button--solid svg {
+  color: #ff51ab;
+}
+
+.achv-button--solid:hover svg {
+  color: currentColor;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
+  .achv-link svg,
+  .achv-button,
+  .achv-button svg {
+    transition: none;
   }
 }

@@ -1,0 +1,25 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+  label: string;
+}
+
+const { headings, label } = Astro.props;
+---
+
+<nav class="chapter-links" aria-label={label}>
+  <p class="achv-label">{label}</p>
+  <ul>
+    {headings.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+  </ul>
+</nav>
+
+<style>
+  .chapter-links { width: 100%; }
+  .chapter-links ul { margin-top: .9rem; }
+  .chapter-links li { border-top: 1px solid currentColor; }
+  .chapter-links a { display: flex; align-items: center; min-height: 44px; padding-block: .7rem; line-height: 1.2; text-wrap: pretty; font-size: clamp(.94rem, 1.5vw, 1.15rem); font-weight: 650; }
+  .chapter-links a:hover { text-decoration: underline; text-underline-offset: .3em; }
+</style>

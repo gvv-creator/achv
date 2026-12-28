@@ -1,0 +1,170 @@
+{
+  "home": {
+    "seoTitle": "ACHV | Architecture, Design, Engineering, Project Management & Power in Malta",
+    "metaDescription": "Malta’s one-stop technical partner for developers, contractors, and subcontractors. Architecture, interior design, engineering, project & site management, power systems, and supply.",
+    "headline": "From first sketch to final handover",
+    "audienceLine": "For developers, contractors and subcontractors across Malta.",
+    "subheadline": "ACHV is the first port of call for developers, contractors, and subcontractors across Malta. We bring architecture, interior design, engineering, project and site management, power systems, and technical supply under one roof. Giving you senior, hands-on execution without juggling five separate firms.",
+    "eyebrow": "MALTA · END-TO-END PROJECT & TECHNICAL SERVICES",
+    "primaryCta": "Start a Conversation",
+    "secondaryCta": "Explore Our Services",
+    "whyTitle": "Built to replace fragmented consultants and slow handovers",
+    "whyIntro": [
+      "Most projects lose time and money in the gaps between people. The architect draws something the engineer has to redesign, the interior designer specs materials nobody can source in time, and the site team is left figuring out how to actually build it on budget.",
+      "We built ACHV to kill those gaps:"
+    ],
+    "reasons": [
+      {
+        "title": "Everything under one roof.",
+        "text": "Architecture, interiors, structural and MEP engineering, QS, H&S, site management, power, and supply—coordinated by one accountable team from day one."
+      },
+      {
+        "title": "Designs that actually work on site.",
+        "text": "Because we also manage live sites, run crews for contractors, and price real tenders, our drawings aren't just pretty renders—they are buildable, compliant, and costed properly."
+      },
+      {
+        "title": "Direct senior access.",
+        "text": "No getting passed down to junior coordinators after you sign. Whether you’re a developer, main contractor, or specialist subcontractor, you deal with people who know how Maltese sites and authorities actually work."
+      }
+    ],
+    "servicesTitle": "Four connected divisions. One seamless project.",
+    "audiencesTitle": "Who we work with",
+    "audiences": [
+      {
+        "title": "Developers & Property Owners",
+        "text": "Take a project from feasibility and PA permits through interior design, engineering, tendering, and handover with a single point of accountability."
+      },
+      {
+        "title": "Main Contractors",
+        "text": "Plug us in for site management, crew coordination, engineering support, quantity surveying, commercial claims, and turnkey power or specialist supply."
+      },
+      {
+        "title": "Subcontractors",
+        "text": "Need shop drawings, MEP coordination, H&S documentation, commercial pricing support, or specialist materials sourced fast? We back you up so you can focus on installing."
+      },
+      {
+        "title": "Public Authorities & Commercial Brands",
+        "text": "Disciplined tender compliance, multi-site refits, infrastructure management, and critical backup power delivered on time."
+      }
+    ],
+    "sectorsLink": "See Our Sectors & Track Record",
+    "ctaTitle": "Planning a development, pricing a tender, or need a site sorted?",
+    "ctaBody": "Bring us in early—or bring us in when a live job needs rescuing. Tell us what you’re building and we’ll show you how we can carry it from start to finish.",
+    "ctaLabel": "Get in Touch"
+  },
+  "services": {
+    "seoTitle": "Services | Architecture, Design, Engineering, PM & Power | ACHV Malta",
+    "metaDescription": "One-stop technical services in Malta: Architecture, Interior Design, Engineering, Project & Site Management, Power Systems, and Technical Supply.",
+    "headline": "Everything you need to take a project from idea to operation.",
+    "subheadline": "Engage us for the entire lifecycle, or plug in the exact discipline your project needs right now."
+  },
+  "divisions": [
+    {
+      "seoTitle": "Architecture, Interior Design & Engineering Services in Malta | ACHV",
+      "metaDescription": "Integrated architectural design, commercial & residential interior design, and structural, civil & MEP engineering services in Malta built for real-world budgets and sites.",
+      "headline": "Designed to impress. Engineered to be built.",
+      "subheadline": "Great design shouldn't fall apart the moment a contractor prices it. We deliver integrated architecture, interior design, and engineering grounded in real Maltese construction costs, regulations, and site logistics.",
+      "title": "Architecture, Interior Design & Engineering",
+      "slug": "architecture-design-engineering",
+      "href": "/services/architecture-design-engineering",
+      "overview": "Concept design, Planning Authority (PA) applications, full commercial and residential interiors, structural and civil engineering, and complete MEP design—coordinated together so drawings match, permits move, and sites don't stall.",
+      "cardLink": "Architecture, Design & Engineering",
+      "footerLabel": "Architecture, Design & Engineering",
+      "phase": "Concept, permits & technical design",
+      "heroCta": "Discuss Your Brief",
+      "ctaTitle": "Have a plot, a shell space, or a brief ready to go?",
+      "ctaLabel": "Book a Design & Engineering Consultation"
+    },
+    {
+      "seoTitle": "Project Management, Site Management, QS & H&S in Malta | ACHV",
+      "metaDescription": "Practical project management, contractor representation and site management, quantity surveying, H&S oversight, and technical coordination in Malta.",
+      "headline": "Keep your site moving, your budget tight, and your standards high.",
+      "subheadline": "Whether you’re a developer needing independent client-side control, or a contractor needing an experienced hand running the site and directing crews—we work on fixed day rates or ongoing retainers.",
+      "title": "Project, Commercial & Site Management",
+      "slug": "project-commercial-site-management",
+      "href": "/services/project-commercial-site-management",
+      "overview": "Client-side Project Management, Contractor Representation and Site Management (running crews and daily site operations), Quantity Surveying (QS), and Health & Safety (H&S) to protect your timeline and margin.",
+      "cardLink": "Project & Site Management",
+      "footerLabel": "Project & Site Management",
+      "phase": "Commercial control & delivery",
+      "heroCta": "Ask About Retainers & Rates",
+      "ctaTitle": "Need someone keeping a firm grip on your project or site?",
+      "ctaLabel": "Request Our Rate Card"
+    },
+    {
+      "seoTitle": "Commercial Generators, Power Systems & Servicing in Malta | ACHV",
+      "metaDescription": "Industrial and commercial generator supply, technical integration, and ongoing maintenance contracts in Malta.",
+      "headline": "Backup power you don’t have to worry about.",
+      "subheadline": "A generator is useless if it’s sized wrong, wired badly, or fails to crank when the grid goes down. We specify, supply, integrate, and maintain commercial and industrial power systems across Malta.",
+      "title": "Power Systems & Aftercare",
+      "slug": "power-systems-aftercare",
+      "href": "/services/power-systems-aftercare",
+      "overview": "Commercial and industrial generator specification, supply, full MEP integration, and annual preventative maintenance contracts for critical facilities and public infrastructure.",
+      "cardLink": "Power Systems & Aftercare",
+      "footerLabel": "Power Systems",
+      "phase": "Specification, integration & operation",
+      "heroCta": "Request a Power Assessment",
+      "ctaTitle": "Preparing a generator tender or need a proper service plan?",
+      "ctaLabel": "Speak With Our Power Team"
+    },
+    {
+      "seoTitle": "Technical Supply, FF&E, Hevadex Building Protection & Marine Spares Malta | ACHV",
+      "metaDescription": "Direct order-to-spec project procurement, interior finishes & FF&E, Hevadex building protection supply, and commercial marine spares in Malta.",
+      "headline": "The right kit, ordered to spec, delivered on time.",
+      "subheadline": "We don’t run a retail warehouse or push whatever happens to be sitting on a shelf. We source specialist project materials, interior finishes, building protection products, and marine spares strictly to order.",
+      "title": "Technical Supply & Procurement",
+      "slug": "technical-supply-procurement",
+      "href": "/services/technical-supply-procurement",
+      "overview": "Direct order-to-spec sourcing for architectural finishes, FF&E, specialist construction materials, Hevadex building protection, and commercial marine spares—delivered to your programme.",
+      "cardLink": "Technical Supply",
+      "footerLabel": "Technical Supply",
+      "phase": "Specification, sourcing & delivery",
+      "heroCta": "Send a Supply Inquiry",
+      "ctaTitle": "Have a bill of materials, FF&E schedule, or part number you need sourced?",
+      "ctaLabel": "Send Over Your Spec"
+    }
+  ],
+  "how": {
+    "seoTitle": "How We Work | ACHV Malta",
+    "metaDescription": "Discover how ACHV operates as a one-stop multidisciplinary consultancy in Malta—combining design, engineering, site management, power, and supply.",
+    "headline": "One port of call. Start to finish.",
+    "subheadline": "ACHV was built to give Malta’s developers, contractors, and subcontractors a faster, sharper, more practical alternative to traditional project consultancies.",
+    "ctaTitle": "Ready to put one accountable team behind your project?",
+    "ctaLabel": "Talk to Us"
+  },
+  "sectors": {
+    "seoTitle": "Sectors & Experience | ACHV Malta",
+    "metaDescription": "See the commercial developments, public infrastructure, contracting, and specialist projects ACHV supports across Malta.",
+    "headline": "Experience where the details actually matter.",
+    "subheadline": "We support developers, contractors, commercial brands, and public authorities across Malta—in environments where compliance is strict and missed deadlines aren’t forgiven."
+  },
+  "contact": {
+    "seoTitle": "Contact ACHV | Malta",
+    "metaDescription": "Get in touch with ACHV for architecture, interior design, engineering, project & site management, commercial generators, or technical supply in Malta.",
+    "headline": "Let’s talk through your project.",
+    "subheadline": "Whether you’re starting from a blank page or need hands-on support on a live site, tell us what you’re working on. A real person from our team will get back to you within one working day.",
+    "questions": [
+      {
+        "question": "Can you handle a full project from start to finish, or can I hire you for just one service?",
+        "answer": "Both. Many developers and commercial clients use us as their one-stop shop covering architecture, interior design, engineering, project management, power, and supply under one roof. At the same time, contractors and clients regularly bring us in for a single discipline, like site management, QS, interior design, or a generator installation."
+      },
+      {
+        "question": "Do you employ your own construction or finishing crews?",
+        "answer": "No. We don’t carry a direct building payroll or quote small domestic renovations. That’s deliberate it lets us stay focused on design, engineering, management, and supply without conflicts of interest. On site, we either represent the client independently, step in to manage a contractor’s own crews, or oversee larger commercial builds through our vetted, BCA-licensed construction and certified MEP partners."
+      },
+      {
+        "question": "How do you work with contractors and subcontractors?",
+        "answer": "We act as an extension of your team. Whether you need a dedicated Site Manager to run crews and logistics, engineering and shop-drawing coordination, Quantity Surveying to protect your margins and variations, H&S compliance, or specialist materials sourced fast we plug straight into your live jobs without adding permanent overhead."
+      },
+      {
+        "question": "Can you service a generator we didn’t buy from you?",
+        "answer": "Yes. Our Power Systems team offers preventative maintenance and service agreements for most commercial and industrial units, starting with a quick technical check of your current setup."
+      },
+      {
+        "question": "Do you hold stock of Hevadex products, interior finishes, or marine spares in Malta?",
+        "answer": "No we don’t run a retail counter or keep warehouse stock. Everything in our Technical Supply division is ordered directly to your specification against a deposit so you get fresh product and sharp pricing."
+      }
+    ]
+  },
+  "footer": "ACHV is a Malta-based multidisciplinary project and technical service group. We are a one-stop partner for developers, contractors, and subcontractors—delivering architecture, interior design, engineering, project and site management, industrial power systems, and specialist technical supply from concept to handover."
+}

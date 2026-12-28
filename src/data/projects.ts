@@ -254,14 +254,14 @@ export const projects = [
       "Blockwork",
       "Site Logistics",
     ],
-    image: "/images/projects/indis-ta-qali-infrastructure.jpg",
+    image: "/images/editorial/indis-ta-qali.webp",
     gallery: [
       "/images/projects/indis-ta-qali-infrastructure.jpg",
       "/images/projects/indis-ta-qali-civil-works.jpg",
       "/images/projects/indis-ta-qali-blockwork.jpg",
     ],
     video: "/videos/projects/indis-ta-qali-infrastructure-works.mp4",
-    videoPoster: "/images/projects/indis-ta-qali-infrastructure.jpg",
+    videoPoster: "/images/editorial/indis-ta-qali.webp",
     summary:
       "Heavy infrastructural and civil works delivered within an industrial project environment at Ta’ Qali.",
     challenge:
