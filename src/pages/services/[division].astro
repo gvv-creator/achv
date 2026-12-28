@@ -4,6 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageIntro from "../../components/PageIntro.astro";
 import EditorialCopy from "../../components/EditorialCopy.astro";
 import ChapterLinks from "../../components/ChapterLinks.astro";
+import PowerEngineBrands from "../../components/PowerEngineBrands.astro";
 import CTASection from "../../components/CTASection.astro";
 import { company } from "../../data/company";
 import { pageMedia, type PageMedia } from "../../data/page-media";
@@ -19,6 +20,7 @@ export function getStaticPaths() {
 
 const { division, chapter } = Astro.props;
 const { Content } = chapter;
+const isPower = division.slug === "power-systems-aftercare";
 const headings = await chapter.getHeadings();
 const mediaByDivision: Record<string, PageMedia> = {
   "architecture-design-engineering": pageMedia.palazzoStudy,
@@ -27,6 +29,7 @@ const mediaByDivision: Record<string, PageMedia> = {
 const media = mediaByDivision[division.slug];
 const pageHeadings = headings.filter(({ depth }) => depth === 2);
 const scopeHeadings = headings.filter(({ depth }) => depth === 3);
+if (isPower) scopeHeadings.unshift({ depth: 2, slug: "engine-brands", text: "Engine brands" });
 const enquiry = `/contact?division=${division.slug}`;
 const schema = [{
   "@type": "Service",
@@ -38,11 +41,12 @@ const schema = [{
 ---
 
 <BaseLayout title={division.seoTitle} description={division.metaDescription} schema={schema}>
-  <PageIntro label={division.title} title={division.headline} description={division.subheadline} media={media}>
+  <PageIntro label={isPower ? "Malta Power" : division.title} title={division.headline} description={division.subheadline} media={media}>
     <a class="achv-text-link mt-4 text-lg" href={enquiry}>{division.heroCta}</a>
     {!media && <ChapterLinks slot="panel" headings={scopeHeadings} label="Service scope" />}
   </PageIntro>
 
+  {isPower && <PowerEngineBrands />}
   <EditorialCopy headings={media ? pageHeadings : undefined}><Content /></EditorialCopy>
 
   <section class="other-divisions">

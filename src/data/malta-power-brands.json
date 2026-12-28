@@ -1,0 +1,68 @@
+[
+  {
+    "name": "YC Power Diesel (Yuchai)",
+    "file": "yc-power-diesel.webp",
+    "width": 520,
+    "height": 124
+  },
+  {
+    "name": "Perkins",
+    "file": "perkins.webp",
+    "width": 520,
+    "height": 164
+  },
+  {
+    "name": "Baudouin",
+    "file": "baudouin.webp",
+    "width": 520,
+    "height": 121
+  },
+  {
+    "name": "FAWDE",
+    "file": "fawde.webp",
+    "width": 187,
+    "height": 49
+  },
+  {
+    "name": "DEUTZ",
+    "file": "deutz.webp",
+    "width": 520,
+    "height": 133
+  },
+  {
+    "name": "HD Hyundai Infracore",
+    "file": "hd-hyundai-infracore.webp",
+    "width": 520,
+    "height": 110
+  },
+  {
+    "name": "Volvo Penta",
+    "file": "volvo-penta.webp",
+    "width": 520,
+    "height": 108
+  },
+  {
+    "name": "FPT Industrial",
+    "file": "fpt-industrial.webp",
+    "width": 520,
+    "height": 148
+  },
+  {
+    "name": "Scania",
+    "file": "scania.webp",
+    "width": 211,
+    "height": 200
+  },
+  {
+    "name": "SDEC Power (Shanghai Diesel)",
+    "file": "sdec-power.webp",
+    "width": 239,
+    "height": 200
+  },
+  {
+    "name": "Yanmar",
+    "file": "yanmar.webp",
+    "width": 520,
+    "height": 63
+  }
+]

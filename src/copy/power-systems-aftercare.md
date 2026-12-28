@@ -1,3 +1,17 @@
+## Configured around your requirements
+
+Our approach goes far beyond equipment distribution. We select and configure each solution around the client’s actual requirements, from compact standby units to high-capacity prime-power installations. Our capabilities encompass open-frame generators, silent and super-silent enclosures, containerised power solutions, skid-mounted systems and purpose-built trailer-mounted generators, with project-specific control, fuel storage, automatic transfer and synchronisation options.
+
+Our collaboration with H3 gives us access to established South African manufacturing, assembly and fabrication capabilities. Aslan Negos strengthens our international procurement, manufacturing coordination and technical support network, while GWAS extends our manufacturing and configuration options through its Chinese production and testing capabilities. Together, these relationships allow Malta Power to offer a multi-brand, specification-led alternative to conventional generator distributors.
+
+## Delivery and support
+
+Backed by ACHV’s extensive project-management experience, we coordinate the complete delivery process, from initial requirements and equipment selection to factory testing, international logistics, site preparation, installation, electrical integration, commissioning and handover. We also arrange warranty, spare-parts and maintenance support appropriate to each installation.
+
+Our objective is simple: to deliver dependable, high-quality power solutions at exceptionally competitive prices, without compromising on the standards, reliability or technical support that our clients expect. Across commercial, industrial, hospitality, infrastructure, construction and rental-fleet markets, Malta Power brings international manufacturing capability and accountable project delivery together in one offering.
+
+**Power without compromise. Built around your requirements. Delivered by ACHV.**
+
 ## How we keep you powered
 
 ### Commercial & Industrial Generator Supply
